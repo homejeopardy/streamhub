@@ -1,125 +1,950 @@
 {
- "generated": "2026-12-19T06:53:09.384412+00:00",
+ "generated": "2026-12-19T12:57:55.817521+00:00",
  "channels": [
   {
    "name": "2 Much ColinFurze",
    "channelId": "UCdmcAwbdiXQWs9d4Qd4KzDw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "2 Much ColinFurze",
+   "videos": [
+    {
+     "videoId": "b-UM6azAeaY",
+     "title": "Secret Garage Update #19 Noise and Controls",
+     "published": "2026-11-26T16:00:12+00:00",
+     "views": "3029785",
+     "short": false
+    },
+    {
+     "videoId": "rGWh_vag-fs",
+     "title": "The car lift hydraulic pump is HUGE",
+     "published": "2026-11-04T16:59:50+00:00",
+     "views": "475851",
+     "short": true
+    },
+    {
+     "videoId": "Mv4YP4h3jfQ",
+     "title": "How I cut my nose",
+     "published": "2026-10-30T16:39:20+00:00",
+     "views": "265179",
+     "short": true
+    },
+    {
+     "videoId": "S6Xs71_KyqM",
+     "title": "Finally a DATE",
+     "published": "2026-10-14T16:36:40+00:00",
+     "views": "957089",
+     "short": true
+    },
+    {
+     "videoId": "62PO1mNJpj8",
+     "title": "The details that count",
+     "published": "2026-08-30T18:00:10+00:00",
+     "views": "864577",
+     "short": true
+    },
+    {
+     "videoId": "FuRCieyHvQc",
+     "title": "At Last!!",
+     "published": "2026-08-26T19:03:31+00:00",
+     "views": "1658059",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Aaron Rheins",
    "channelId": "UCDXv3XxJ2RsaYqbGgX135Wg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Aaron Rheins",
+   "videos": [
+    {
+     "videoId": "BYNmI9DUbzs",
+     "title": "3 AN-124s Sold to UAE Company",
+     "published": "2026-12-19T01:31:30+00:00",
+     "views": "98801",
+     "short": true
+    },
+    {
+     "videoId": "VgP9ipW0q_8",
+     "title": "Fugitive Steals Plane and Flees to Canada",
+     "published": "2026-12-19T01:23:25+00:00",
+     "views": "93228",
+     "short": true
+    },
+    {
+     "videoId": "evuqBHmK9EM",
+     "title": "HOW IS THIS ROBLOX?",
+     "published": "2026-12-18T21:05:15+00:00",
+     "views": "0",
+     "short": false
+    },
+    {
+     "videoId": "R87tEoTt3-o",
+     "title": "Planes vs. Avengers Facility",
+     "published": "2026-12-18T20:51:35+00:00",
+     "views": "36764",
+     "short": true
+    },
+    {
+     "videoId": "YoYqmNW7PSc",
+     "title": "Jetstar A320 Nearly Hits Van",
+     "published": "2026-12-18T19:43:34+00:00",
+     "views": "130021",
+     "short": true
+    },
+    {
+     "videoId": "B6DV5O9woJs",
+     "title": "Marine Pilot Arrested for Training Chinese",
+     "published": "2026-12-18T17:53:35+00:00",
+     "views": "145388",
+     "short": true
+    }
+   ],
+   "live": {
+    "videoId": "evuqBHmK9EM",
+    "title": "HOW IS THIS ROBLOX?"
+   }
   },
   {
    "name": "BocaBola",
    "channelId": "UCBur6ZOAqhjRs9PadDArozQ",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "BocaBola",
+   "videos": [
+    {
+     "videoId": "odX1KM5dOJI",
+     "title": "We Drove Across The United States to Twitchcon",
+     "published": "2026-12-18T02:17:00+00:00",
+     "views": "45341",
+     "short": false
+    },
+    {
+     "videoId": "U6k45QVU9Lg",
+     "title": "Don't Make the same Mistake I did Streaming This year...",
+     "published": "2026-12-15T15:45:34+00:00",
+     "views": "111553",
+     "short": false
+    },
+    {
+     "videoId": "xYUMAnBDsZc",
+     "title": "The Biggest Problem with Mouse Wrist Rests...",
+     "published": "2026-12-14T16:26:33+00:00",
+     "views": "6532",
+     "short": true
+    },
+    {
+     "videoId": "aJp4nPrPLD4",
+     "title": "I Let My Twitch Chat Pick Christmas Gifts for my WIFE...",
+     "published": "2026-12-11T15:30:17+00:00",
+     "views": "77322",
+     "short": false
+    },
+    {
+     "videoId": "FsELnrp-Y1w",
+     "title": "I Turned My Car into a Mobile Streaming Machine!",
+     "published": "2026-12-04T15:30:28+00:00",
+     "views": "168298",
+     "short": false
+    },
+    {
+     "videoId": "fraAyTR_FiM",
+     "title": "The Honeymoon Phase is Over... iPhone Duo 30 Day Review",
+     "published": "2026-11-27T15:30:08+00:00",
+     "views": "434459",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Brandon Y Lee",
    "channelId": "UC-WpvHaSBQEAztK6n_CupOg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Brandon Y Lee",
+   "videos": [
+    {
+     "videoId": "Ex7OZBEDV0A",
+     "title": "iPhone 18 Pro: In-Depth Camera Review",
+     "published": "2026-11-01T19:00:05+00:00",
+     "views": "50901",
+     "short": false
+    },
+    {
+     "videoId": "dRkA2JihNQE",
+     "title": "I tried wildlife photography the hard way",
+     "published": "2026-08-25T13:00:22+00:00",
+     "views": "11323",
+     "short": false
+    },
+    {
+     "videoId": "KGHV_DmomuQ",
+     "title": "Sony FX5: Sony’s given their best but…",
+     "published": "2026-08-05T13:00:10+00:00",
+     "views": "40540",
+     "short": false
+    },
+    {
+     "videoId": "2KT4ScrO2e4",
+     "title": "Why is the Leica M6 LOVED so much?",
+     "published": "2026-07-11T17:00:24+00:00",
+     "views": "60071",
+     "short": false
+    },
+    {
+     "videoId": "HdtFhgsSB4U",
+     "title": "fixing an old friend's lighting problem",
+     "published": "2026-06-14T13:00:11+00:00",
+     "views": "147257",
+     "short": false
+    },
+    {
+     "videoId": "bhPDjxO57JA",
+     "title": "The Best Budget Light Ever?",
+     "published": "2026-05-26T13:00:32+00:00",
+     "views": "55084",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Bud n' Pal",
    "channelId": "UCc0gJiC4sDWGz-N7huVDOfg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Bud n' Pal",
+   "videos": [
+    {
+     "videoId": "TiplpablCp4",
+     "title": "Doug Doug Drive Thru Challenges Goes wrong",
+     "published": "2026-12-07T16:00:32+00:00",
+     "views": "3599496",
+     "short": true
+    },
+    {
+     "videoId": "aaX6mH2ef5w",
+     "title": "I did the Drive Thru Challenge, but a Dart Decided Where I Ate (DougDoug Challenge)",
+     "published": "2026-11-27T17:00:52+00:00",
+     "views": "286164",
+     "short": false
+    },
+    {
+     "videoId": "6kspHVY2twk",
+     "title": "Eating Everything Our Waitress Orders For Us in Taiwan",
+     "published": "2026-06-25T16:07:49+00:00",
+     "views": "58960",
+     "short": false
+    },
+    {
+     "videoId": "6Keoy13Q_x4",
+     "title": "Circling Taiwan Wasn't Suppose to be this Hard...",
+     "published": "2026-06-23T15:55:15+00:00",
+     "views": "153430",
+     "short": false
+    },
+    {
+     "videoId": "w2eqVyD0nsQ",
+     "title": "New RV There Yet Map is Fun",
+     "published": "2026-05-11T15:59:16+00:00",
+     "views": "5958",
+     "short": true
+    },
+    {
+     "videoId": "kVn7eOG4UKE",
+     "title": "The Sykunno Pokemon...",
+     "published": "2026-04-21T01:41:50+00:00",
+     "views": "2531",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Chaz Draycott Media",
    "channelId": "UCQTMGMs6CqMm_yBfwpIksnw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "ATC Chaz",
+   "videos": [
+    {
+     "videoId": "VL8tySP_TLg",
+     "title": "Rolling A Fixed-Base 737 Sim During World Flight! 🤣",
+     "published": "2026-12-19T12:00:54+00:00",
+     "views": "59",
+     "short": true
+    },
+    {
+     "videoId": "PCF3Gg6DoNg",
+     "title": "What Is GATWICK Like, on Airside? - Airside ATC, Episode 12",
+     "published": "2026-12-18T17:30:44+00:00",
+     "views": "1736",
+     "short": false
+    },
+    {
+     "videoId": "p38gevoQ6K0",
+     "title": "Delta A319 Departing Newark! 🫡",
+     "published": "2026-12-18T12:00:43+00:00",
+     "views": "528",
+     "short": true
+    },
+    {
+     "videoId": "pIc9JwhssFI",
+     "title": "I Forgot How Fun Calgary Airport Was! - Tower! Simulator 3, Episode 335",
+     "published": "2026-12-17T17:30:22+00:00",
+     "views": "2256",
+     "short": false
+    },
+    {
+     "videoId": "Lehj6JZBZfc",
+     "title": "Busy Busy Times on Airport Control 27! 🥵",
+     "published": "2026-12-17T12:01:05+00:00",
+     "views": "892",
+     "short": true
+    },
+    {
+     "videoId": "UkLUuz2Ixp8",
+     "title": "How To FAIL The Multiscope Academy! - Multiscope, Episode 1",
+     "published": "2026-12-16T17:30:01+00:00",
+     "views": "1293",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "colinfurze",
    "channelId": "UCp68_FLety0O-n9QU6phsgw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "colinfurze",
+   "videos": [
+    {
+     "videoId": "UfSMCeGmS94",
+     "title": "Gift box better than the Gift!",
+     "published": "2026-12-13T16:00:40+00:00",
+     "views": "241252",
+     "short": true
+    },
+    {
+     "videoId": "Xro230k-hQs",
+     "title": "Did you watch Scrapheap Challenge???",
+     "published": "2026-12-08T17:00:02+00:00",
+     "views": "119674",
+     "short": true
+    },
+    {
+     "videoId": "6D1tKAxGOSM",
+     "title": "LEGO Shed CUT into my Wall",
+     "published": "2026-11-22T19:00:16+00:00",
+     "views": "705408",
+     "short": true
+    },
+    {
+     "videoId": "RBF8RYO1teY",
+     "title": "20 Years of Building What Shouldn't Exist",
+     "published": "2026-11-15T19:00:17+00:00",
+     "views": "2282912",
+     "short": false
+    },
+    {
+     "videoId": "7uGk2Qxhkno",
+     "title": "LEGO Tunnel Tea Delivery Train.",
+     "published": "2026-11-05T16:00:28+00:00",
+     "views": "1499315",
+     "short": true
+    },
+    {
+     "videoId": "sxur0bhmkFM",
+     "title": "Digging a Secret Garage Part 8 The Last 6 Months!!",
+     "published": "2026-10-29T16:00:08+00:00",
+     "views": "11483699",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Dallas Taylor",
    "channelId": "UCFu_7pxU3-CByq7bxjVuE4Q",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Dallas Taylor",
+   "videos": [
+    {
+     "videoId": "jnERPLbxGZ0",
+     "title": "How I recorded fireplace sounds for Netflix",
+     "published": "2026-12-18T19:00:34+00:00",
+     "views": "58824",
+     "short": true
+    },
+    {
+     "videoId": "pcji6oU2IJA",
+     "title": "How I recorded fireplace sounds for Netflix",
+     "published": "2026-12-18T17:30:31+00:00",
+     "views": "7574",
+     "short": false
+    },
+    {
+     "videoId": "QZ00aX3InRU",
+     "title": "Mixing Sound in an 88-Foot Room at the Obama Presidential Center",
+     "published": "2026-12-17T16:00:30+00:00",
+     "views": "4415",
+     "short": true
+    },
+    {
+     "videoId": "sHryNJEJv1U",
+     "title": "Inside the Sound of the Oval Office at the Obama Presidential Center",
+     "published": "2026-12-11T16:00:29+00:00",
+     "views": "15552",
+     "short": true
+    },
+    {
+     "videoId": "66CGz6UvxLQ",
+     "title": "Inside the Hidden Sound Design of the Obama Presidential Center",
+     "published": "2026-11-20T15:00:18+00:00",
+     "views": "22550",
+     "short": false
+    },
+    {
+     "videoId": "GIiMmhHhiZg",
+     "title": "The Audio Systems Behind Cirque du Soleil's O",
+     "published": "2026-11-19T16:00:06+00:00",
+     "views": "49015",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "DIY Perks",
-   "channelId": null,
-   "resolvedTitle": null,
-   "videos": []
+   "channelId": "UCUQo7nzH1sXVpzL92VesANw",
+   "resolvedTitle": "DIY Perks",
+   "videos": [
+    {
+     "videoId": "4VnCJdYImb8",
+     "title": "Building a NEW kind of invisible PC",
+     "published": "2026-09-29T11:30:24+00:00",
+     "views": "4202008",
+     "short": false
+    },
+    {
+     "videoId": "7FStfdGjAwc",
+     "title": "A new way to build a PC in 2026!",
+     "published": "2026-07-17T12:00:19+00:00",
+     "views": "1863924",
+     "short": false
+    },
+    {
+     "videoId": "rqCt61ZbU10",
+     "title": "Building an LED SUPERNOVA!",
+     "published": "2026-02-28T12:15:13+00:00",
+     "views": "2235970",
+     "short": false
+    },
+    {
+     "videoId": "o6Z0MxWCbrc",
+     "title": "Building a beautiful mud hut... (a break from technology)",
+     "published": "2025-08-31T12:31:04+00:00",
+     "views": "1118473",
+     "short": false
+    },
+    {
+     "videoId": "EyR2-C9ggi0",
+     "title": "True Wireless Power is FINALLY here (building a TRULY wire-free setup)",
+     "published": "2025-06-03T13:00:33+00:00",
+     "views": "3405555",
+     "short": false
+    },
+    {
+     "videoId": "qXrn4MqY1Wo",
+     "title": "DIY \"infinity contrast\" TV -  with 100% recycled parts",
+     "published": "2025-03-01T07:15:03+00:00",
+     "views": "3953854",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Engwerda Studios",
    "channelId": "UCYrG2zHfww6yUoYo6pUUdMQ",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Engwerda Studios",
+   "videos": [
+    {
+     "videoId": "P55bmXaA7XU",
+     "title": "Watch Crossed Lines full Movie! #film",
+     "published": "2026-10-16T05:58:09+00:00",
+     "views": "1619",
+     "short": true
+    },
+    {
+     "videoId": "0_ove-KjCq0",
+     "title": "CROSSED LINES: Premiere",
+     "published": "2026-10-12T06:07:32+00:00",
+     "views": "40",
+     "short": false
+    },
+    {
+     "videoId": "ez0DWMT4Y4Q",
+     "title": "Crossed Lines: A Short Film",
+     "published": "2026-10-11T18:26:18+00:00",
+     "views": "231",
+     "short": false
+    },
+    {
+     "videoId": "pxLoE5cA3Hg",
+     "title": "CROSSED LINES: Bloopers",
+     "published": "2026-10-11T18:12:34+00:00",
+     "views": "88",
+     "short": false
+    },
+    {
+     "videoId": "h3lezn0lybA",
+     "title": "BTS Cast Interviews of Crossed Lines",
+     "published": "2026-10-11T18:00:33+00:00",
+     "views": "69",
+     "short": false
+    },
+    {
+     "videoId": "IiAEdRFWmjQ",
+     "title": "The Making of CROSSED LINES",
+     "published": "2026-10-11T18:00:12+00:00",
+     "views": "52",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Hamfrags",
-   "channelId": "UCskb-VnAFZlGI0AUlsesuuQ",
+   "channelId": null,
    "resolvedTitle": null,
    "videos": []
   },
   {
    "name": "Ivan Miranda",
    "channelId": "UCF3cDM_hQMtIEJvEW1BZugg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Ivan Miranda",
+   "videos": [
+    {
+     "videoId": "wKQOMW56auA",
+     "title": "I made a Marble Scroller",
+     "published": "2026-10-23T15:26:15+00:00",
+     "views": "1119375",
+     "short": false
+    },
+    {
+     "videoId": "CH65FIqxGEI",
+     "title": "I built a 3D printed Motorbike",
+     "published": "2026-07-06T17:44:16+00:00",
+     "views": "183913",
+     "short": false
+    },
+    {
+     "videoId": "9W_KqmLzkO8",
+     "title": "I WROTE MY NAME USING HUGE BLOCKS #3dprinting #lego",
+     "published": "2026-06-05T11:14:28+00:00",
+     "views": "100418",
+     "short": true
+    },
+    {
+     "videoId": "w8W4IOl5rtc",
+     "title": "The Marble Clock that Shows Seconds Shows Seconds!",
+     "published": "2026-05-29T12:00:37+00:00",
+     "views": "229614",
+     "short": false
+    },
+    {
+     "videoId": "Ze0FwMWhxTg",
+     "title": "It finally works!! The Marble Clock that tells Seconds",
+     "published": "2026-04-01T08:16:20+00:00",
+     "views": "117697",
+     "short": false
+    },
+    {
+     "videoId": "AkeFqT9NEA4",
+     "title": "This made Marble Seconds possible",
+     "published": "2026-03-27T15:00:00+00:00",
+     "views": "223634",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Izzie Norwood",
    "channelId": "UCt4ywAq3AJA0Z3QVkz-mbZA",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Izzie Norwood",
+   "videos": [
+    {
+     "videoId": "5bl4smYTupY",
+     "title": "Audition vibes 🤩🥰",
+     "published": "2026-12-17T19:35:02+00:00",
+     "views": "6435",
+     "short": true
+    },
+    {
+     "videoId": "qIrEgEuaylc",
+     "title": "The last one is CRUCIAL🤩🎭",
+     "published": "2026-12-16T19:33:43+00:00",
+     "views": "46148",
+     "short": true
+    },
+    {
+     "videoId": "h8Gw0EuHRBw",
+     "title": "Thoughts on Helpless?😭🤣🎭",
+     "published": "2026-12-15T19:24:23+00:00",
+     "views": "175709",
+     "short": true
+    },
+    {
+     "videoId": "Q5vGQHQeaTU",
+     "title": "HOW many angels??👀🤣⭐️",
+     "published": "2026-12-14T18:55:58+00:00",
+     "views": "296349",
+     "short": true
+    },
+    {
+     "videoId": "dhCcW5iq9ms",
+     "title": "It’s that time of year… 🤩🎭",
+     "published": "2026-12-13T18:31:25+00:00",
+     "views": "265509",
+     "short": true
+    },
+    {
+     "videoId": "W7Ia6EO7N10",
+     "title": "WAIT for it…😭🎭",
+     "published": "2026-12-11T19:21:56+00:00",
+     "views": "278886",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "JackSucksAtLife",
-   "channelId": "UCxLIJccyaRQDeyu6RzUsPuw",
-   "resolvedTitle": null,
-   "videos": []
+   "channelId": "UCewMTclBJZPaNEfbf-qYMGA",
+   "resolvedTitle": "JackSucksAtLife",
+   "videos": [
+    {
+     "videoId": "jfCubdVmZfg",
+     "title": "Exploring Europe's \"Happiest\" City At 6am",
+     "published": "2026-12-04T16:00:16+00:00",
+     "views": "200196",
+     "short": false
+    },
+    {
+     "videoId": "XGLlnFMEFsY",
+     "title": "Exploring Rome Alone At 5am",
+     "published": "2026-11-14T14:00:25+00:00",
+     "views": "11328",
+     "short": true
+    },
+    {
+     "videoId": "t_pVKyKsIko",
+     "title": "Exploring Europe's Most Beautiful City Alone at 6am",
+     "published": "2026-11-13T16:00:36+00:00",
+     "views": "227950",
+     "short": false
+    },
+    {
+     "videoId": "8x9S7ChajwA",
+     "title": "Exploring Europe's Most Congested City at 5am",
+     "published": "2026-10-30T16:30:14+00:00",
+     "views": "145284",
+     "short": false
+    },
+    {
+     "videoId": "JsmozyuMFAY",
+     "title": "I Explored Berlin Before the City Woke Up",
+     "published": "2026-10-16T15:00:25+00:00",
+     "views": "169157",
+     "short": false
+    },
+    {
+     "videoId": "prfZsrbdyWc",
+     "title": "I Explored Warsaw at 5am.",
+     "published": "2026-09-25T15:00:02+00:00",
+     "views": "322177",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "JackSucksAtStuff",
    "channelId": "UCxLIJccyaRQDeyu6RzUsPuw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "JackSucksAtStuff",
+   "videos": [
+    {
+     "videoId": "bozbZVPG2Co",
+     "title": "How it all went wrong...",
+     "published": "2026-12-18T17:15:21+00:00",
+     "views": "4417",
+     "short": true
+    },
+    {
+     "videoId": "-G78J2NCw5I",
+     "title": "W2S & Vikkstar Hunt for JackSucksAtLife in Sidemen Hide & Seek",
+     "published": "2026-12-17T17:15:10+00:00",
+     "views": "3816",
+     "short": true
+    },
+    {
+     "videoId": "e_4BXXhg4jw",
+     "title": "Is This My BEST YouTube Title EVER?",
+     "published": "2026-12-16T18:18:33+00:00",
+     "views": "7717",
+     "short": true
+    },
+    {
+     "videoId": "d6tEOKyf5jg",
+     "title": "Everyone HATES My New Profile Pictures... (again)",
+     "published": "2026-12-15T20:30:01+00:00",
+     "views": "66459",
+     "short": false
+    },
+    {
+     "videoId": "x_h-ErlazFY",
+     "title": "Simon mocks me :(",
+     "published": "2026-12-14T17:15:25+00:00",
+     "views": "32213",
+     "short": true
+    },
+    {
+     "videoId": "eLcIPKFL2nY",
+     "title": "Vikkstar & JackSucksAtLife Go for a Spin...",
+     "published": "2026-12-13T17:15:21+00:00",
+     "views": "53477",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Jon Youshaei",
    "channelId": "UCj8DGOv5P7Ngsh-telMG-pw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Jon Youshaei",
+   "videos": [
+    {
+     "videoId": "fAEVXmGec9U",
+     "title": "How MrBeast Made Beast Games (World Champions)",
+     "published": "2026-12-17T01:25:25+00:00",
+     "views": "950660",
+     "short": false
+    },
+    {
+     "videoId": "1GRZIcK4N38",
+     "title": "5 Tips To Hook Anyone",
+     "published": "2026-11-30T14:00:27+00:00",
+     "views": "96663",
+     "short": true
+    },
+    {
+     "videoId": "LriZwTnGf_g",
+     "title": "The Making of MrBeast's \"Favorite Video Ever\"",
+     "published": "2026-11-10T14:30:14+00:00",
+     "views": "551554",
+     "short": false
+    },
+    {
+     "videoId": "MveDrX_QNw8",
+     "title": "I still can’t see John Cena 😂",
+     "published": "2026-10-14T04:49:07+00:00",
+     "views": "600464",
+     "short": true
+    },
+    {
+     "videoId": "DTaawZ7Ir9g",
+     "title": "Pass The Phone To…",
+     "published": "2026-09-20T20:04:36+00:00",
+     "views": "28026",
+     "short": true
+    },
+    {
+     "videoId": "5p2znsIDTfs",
+     "title": "I Rented A Movie Theater For A YouTube Video",
+     "published": "2026-09-17T17:00:36+00:00",
+     "views": "38551",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Linus Tech Tips",
    "channelId": "UCXuqSBlHAE6Xw-yeJA0Tunw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Linus Tech Tips",
+   "videos": [
+    {
+     "videoId": "8aDW-BJerdg",
+     "title": "Ai has gone too far this time…",
+     "published": "2026-12-17T23:36:22+00:00",
+     "views": "839729",
+     "short": true
+    },
+    {
+     "videoId": "DV5aTW8ExF4",
+     "title": "The Most Anticipated Upgrade of ALL Time - AMD $5000 Ultimate Tech Upgrade",
+     "published": "2026-12-17T18:06:51+00:00",
+     "views": "1608603",
+     "short": false
+    },
+    {
+     "videoId": "b-MVZQAdhwE",
+     "title": "Look at Me. I Am The ISP Now",
+     "published": "2026-12-15T17:40:01+00:00",
+     "views": "2409653",
+     "short": false
+    },
+    {
+     "videoId": "ERxntvNp4Kc",
+     "title": "I Cancelled Every Cloud Subscription",
+     "published": "2026-12-14T18:49:22+00:00",
+     "views": "1225766",
+     "short": false
+    },
+    {
+     "videoId": "2Dnj9Dw-lX0",
+     "title": "Costco Knows Something I Don't",
+     "published": "2026-12-13T17:00:15+00:00",
+     "views": "2835524",
+     "short": false
+    },
+    {
+     "videoId": "LE1G-j-CUIw",
+     "title": "I’ve Seen the Future and the Future is GOOD",
+     "published": "2026-12-12T17:38:15+00:00",
+     "views": "1053818",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Luke Lafreniere",
    "channelId": "UCC43rlliFy4vFFTVJWao0Hw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Luke Lafreniere",
+   "videos": [
+    {
+     "videoId": "iJswqnC5ZU8",
+     "title": "I SAW YODA IN SAN FRAN!",
+     "published": "2015-12-28T19:10:22+00:00",
+     "views": "71275",
+     "short": false
+    },
+    {
+     "videoId": "8_mA1gbBxB8",
+     "title": "Linus to the rescue!",
+     "published": "2015-11-17T02:45:04+00:00",
+     "views": "134423",
+     "short": false
+    },
+    {
+     "videoId": "QFbSaJpSmwM",
+     "title": "THE BEST CASE REVIEW AND THE BEST MOD EVER",
+     "published": "2015-10-18T00:37:04+00:00",
+     "views": "80136",
+     "short": false
+    },
+    {
+     "videoId": "LwNePKbh3gw",
+     "title": "Ice \"Bath\" Challenge - no wasted water, no trends",
+     "published": "2014-08-24T02:15:37+00:00",
+     "views": "51877",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Man Made",
    "channelId": "UCSNgS5ZY7JudYXoK6N3dqFA",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Man Made",
+   "videos": [
+    {
+     "videoId": "mX8-5LKAWfc",
+     "title": "I made a desk you will never be bored at...",
+     "published": "2026-12-14T18:00:13+00:00",
+     "views": "297532",
+     "short": false
+    },
+    {
+     "videoId": "tq9Y8opu92w",
+     "title": "We'll see if my HOA finds this....",
+     "published": "2026-11-18T20:46:00+00:00",
+     "views": "973762",
+     "short": false
+    },
+    {
+     "videoId": "TKxghFFz87k",
+     "title": "This is my Bedroom....",
+     "published": "2026-08-18T19:00:39+00:00",
+     "views": "1532783",
+     "short": false
+    },
+    {
+     "videoId": "EAOutIsbJLk",
+     "title": "I made this cause I needed a nap lol",
+     "published": "2026-02-06T19:04:21+00:00",
+     "views": "932594",
+     "short": false
+    },
+    {
+     "videoId": "k5eHSd-p3x0",
+     "title": "I Made a Desk For Endless Fidgeting",
+     "published": "2025-12-12T20:05:39+00:00",
+     "views": "3250413",
+     "short": false
+    },
+    {
+     "videoId": "D3XFIa7Fz80",
+     "title": "They said I needed an Engineer for this......lol",
+     "published": "2025-09-15T23:26:54+00:00",
+     "views": "2402734",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Mark Rober",
    "channelId": "UCY1kMZp36IQSyNx_9h4mpCg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Mark Rober",
+   "videos": [
+    {
+     "videoId": "C57hGV_qovw",
+     "title": "The SECRET to Super Smell",
+     "published": "2026-12-16T14:00:39+00:00",
+     "views": "901760",
+     "short": true
+    },
+    {
+     "videoId": "P2sZ6mdVERE",
+     "title": "My Genius Invention #markrober #invention",
+     "published": "2026-12-11T21:58:02+00:00",
+     "views": "26368162",
+     "short": true
+    },
+    {
+     "videoId": "s2k5dpgfy48",
+     "title": "How To Win Tic-Tac-Toe Every Time",
+     "published": "2026-12-11T14:00:20+00:00",
+     "views": "4634944",
+     "short": true
+    },
+    {
+     "videoId": "mFfHRcFRvqk",
+     "title": "I Caught Lightning in a Bottle",
+     "published": "2026-12-09T14:06:06+00:00",
+     "views": "3275355",
+     "short": true
+    },
+    {
+     "videoId": "JqVtNEQJQaY",
+     "title": "I Played Tug-of-War with a Shark... for Science",
+     "published": "2026-12-04T17:07:10+00:00",
+     "views": "1271141",
+     "short": true
+    },
+    {
+     "videoId": "UuqDTnb53hY",
+     "title": "Extreme Gift Delivery",
+     "published": "2026-12-03T14:00:20+00:00",
+     "views": "12653921",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Morley Kert",
@@ -130,42 +955,42 @@
      "videoId": "fTMipOLqJ6o",
      "title": "I Hate Dog Crates... So I Built This.",
      "published": "2026-12-05T14:02:03+00:00",
-     "views": "1264656",
+     "views": "1269615",
      "short": false
     },
     {
      "videoId": "5PJjzuAQ3NU",
      "title": "The most satisfying 3D printing hack",
      "published": "2026-11-27T23:17:34+00:00",
-     "views": "170433",
+     "views": "170468",
      "short": true
     },
     {
      "videoId": "a6aksTW2Rto",
      "title": "Secretly Building my Wife's Dream Patio",
      "published": "2026-11-13T14:59:01+00:00",
-     "views": "1370066",
+     "views": "1370725",
      "short": false
     },
     {
      "videoId": "hhdyfJRYxsM",
      "title": "I hate dog crates, so I built this.",
      "published": "2026-10-05T17:22:00+00:00",
-     "views": "4086290",
+     "views": "4087146",
      "short": true
     },
     {
      "videoId": "ff16e_wmQwY",
      "title": "I built a sleep pod for airplanes",
      "published": "2026-09-04T17:06:57+00:00",
-     "views": "72679",
+     "views": "72687",
      "short": true
     },
     {
      "videoId": "lWJnRorNJuQ",
      "title": "When you forget how to open your own secret door… 😅 @makewithmiles",
      "published": "2026-09-03T14:30:37+00:00",
-     "views": "176323",
+     "views": "176338",
      "short": true
     }
    ],
@@ -174,38 +999,302 @@
   {
    "name": "Mr Beardstone",
    "channelId": "UC8eiUrkeQZ9_M3gXKSGnqeg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Mr Beardstone",
+   "videos": [
+    {
+     "videoId": "KyFfj4RDi2E",
+     "title": "I'm starting an Industrial Revolution in Minecraft!",
+     "published": "2026-12-13T13:15:03+00:00",
+     "views": "241215",
+     "short": false
+    },
+    {
+     "videoId": "CEBcAlpPCNE",
+     "title": "I'm building a LIVING world!",
+     "published": "2026-12-09T13:15:00+00:00",
+     "views": "264212",
+     "short": false
+    },
+    {
+     "videoId": "ehNhZMwTWWw",
+     "title": "I'm Starting My Most Ambitious Minecraft World Yet!",
+     "published": "2026-12-06T13:15:33+00:00",
+     "views": "619009",
+     "short": false
+    },
+    {
+     "videoId": "08Riw5VEhzo",
+     "title": "I built a factory that PRINTS starter houses!",
+     "published": "2026-11-29T13:15:01+00:00",
+     "views": "103475",
+     "short": false
+    },
+    {
+     "videoId": "n-FVymH4WAU",
+     "title": "I built a CITY on an Oil Rig!",
+     "published": "2026-11-22T13:15:22+00:00",
+     "views": "62019",
+     "short": false
+    },
+    {
+     "videoId": "RQ6ZzzB3dFA",
+     "title": "I FINALLY Finished My Sky Pirate Kingdom!",
+     "published": "2026-11-15T13:15:36+00:00",
+     "views": "64243",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "MrBeast",
-   "channelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
-   "resolvedTitle": null,
-   "videos": []
+   "channelId": "UCIPPMRA040LQr5QPyJEbmXA",
+   "resolvedTitle": "MrBeast Gaming",
+   "videos": [
+    {
+     "videoId": "w1LhN89ZN2I",
+     "title": "GTA But I Feel Pain!",
+     "published": "2026-12-11T19:00:03+00:00",
+     "views": "3511883",
+     "short": true
+    },
+    {
+     "videoId": "YJ6MBae2ODE",
+     "title": "GTA 6 Without Breaking Any Laws!",
+     "published": "2026-12-05T17:00:06+00:00",
+     "views": "68922096",
+     "short": false
+    },
+    {
+     "videoId": "bpHpXic_LOQ",
+     "title": "Walking Across The Entire Map In GTA 6!",
+     "published": "2026-11-22T00:03:02+00:00",
+     "views": "29263838",
+     "short": true
+    },
+    {
+     "videoId": "Ra6sNe8s2Hc",
+     "title": "If You Steal a Car in GTA 6, I’ll Pay For It!",
+     "published": "2026-11-21T20:45:16+00:00",
+     "views": "55173671",
+     "short": false
+    },
+    {
+     "videoId": "XUTsngATFUk",
+     "title": "$1 v $1,000,000 Car In GTA 6",
+     "published": "2026-11-21T00:00:01+00:00",
+     "views": "22777026",
+     "short": true
+    },
+    {
+     "videoId": "QQV-0OUGxGs",
+     "title": "Whatever You Steal in GTA 6, You Keep!",
+     "published": "2026-11-20T20:43:18+00:00",
+     "views": "87820319",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "MrBeast 2",
    "channelId": "UC4-79UOlP48-QNGgCko5p2g",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "MrBeast 2",
+   "videos": [
+    {
+     "videoId": "oUIUstToekw",
+     "title": "Surprising My Delivery Driver",
+     "published": "2026-12-18T19:00:08+00:00",
+     "views": "2611929",
+     "short": true
+    },
+    {
+     "videoId": "lPjdzOs8Evk",
+     "title": "The World Competes for $5,000,000",
+     "published": "2026-12-18T17:00:03+00:00",
+     "views": "10398228",
+     "short": false
+    },
+    {
+     "videoId": "L-aRR9uSaMs",
+     "title": "Bring Us Feastables, Win $10,000",
+     "published": "2026-12-14T17:00:59+00:00",
+     "views": "899444",
+     "short": true
+    },
+    {
+     "videoId": "ykH0vYNFTcY",
+     "title": "Beast Games Season 3 | Official Trailer",
+     "published": "2026-12-13T17:00:02+00:00",
+     "views": "931117",
+     "short": true
+    },
+    {
+     "videoId": "vpvnjNRFXos",
+     "title": "Answer Correctly or Lose $1,000,000",
+     "published": "2026-12-11T17:00:04+00:00",
+     "views": "1737433",
+     "short": true
+    },
+    {
+     "videoId": "vD3ikGbEFQU",
+     "title": "Thea’s Wifey Era",
+     "published": "2026-12-10T17:00:09+00:00",
+     "views": "5244705",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Mrwhosetheboss",
    "channelId": "UCMiJRAwDNSNzuYeN2uWa0pA",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Mrwhosetheboss",
+   "videos": [
+    {
+     "videoId": "QGIY1frbVik",
+     "title": "Why the Internet is Dying.",
+     "published": "2026-12-10T11:22:37+00:00",
+     "views": "10430014",
+     "short": false
+    },
+    {
+     "videoId": "gz1WB2BJuXQ",
+     "title": "Is Your Phone SPYING On You?",
+     "published": "2026-12-09T11:26:51+00:00",
+     "views": "1463764",
+     "short": true
+    },
+    {
+     "videoId": "qzK2hSTWCZU",
+     "title": "The BEST Phone of 2026.",
+     "published": "2026-12-04T11:12:01+00:00",
+     "views": "4669208",
+     "short": false
+    },
+    {
+     "videoId": "KfLqv_aqybY",
+     "title": "How many times I've been asked for a free phone.",
+     "published": "2026-11-26T12:53:54+00:00",
+     "views": "7098683",
+     "short": true
+    },
+    {
+     "videoId": "SyLzrF7LeUY",
+     "title": "The iPhone Duo’s Bizarre Comeback",
+     "published": "2026-11-25T12:42:25+00:00",
+     "views": "6989687",
+     "short": false
+    },
+    {
+     "videoId": "XVH84RKzuOw",
+     "title": "Airpods got DESTROYED",
+     "published": "2026-11-20T13:40:52+00:00",
+     "views": "3565641",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Mrwhosetheboss Plus",
    "channelId": "UCZSlfzadjnw7G419c_OJ9eg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Mrwhosetheboss Plus",
+   "videos": [
+    {
+     "videoId": "hvz8oUfIyIU",
+     "title": "These iPhone 15 Glasses are INSANE",
+     "published": "2023-11-21T17:07:20+00:00",
+     "views": "1907966",
+     "short": true
+    },
+    {
+     "videoId": "tCFNO1xFnc8",
+     "title": "The Robot Cleaner of the Future!?",
+     "published": "2023-11-20T21:12:24+00:00",
+     "views": "2050318",
+     "short": true
+    },
+    {
+     "videoId": "K71Yh9EA2is",
+     "title": "Better than NERF Guns!?",
+     "published": "2023-10-29T18:11:10+00:00",
+     "views": "11041436",
+     "short": true
+    },
+    {
+     "videoId": "vgjUwm9uBOs",
+     "title": "Mercedes made a Laptop!?",
+     "published": "2023-09-28T12:57:17+00:00",
+     "views": "2154968",
+     "short": true
+    },
+    {
+     "videoId": "o0pVzaDDtFs",
+     "title": "The Best Internet Browser for Tech Fans!",
+     "published": "2023-05-31T16:09:53+00:00",
+     "views": "3528672",
+     "short": true
+    },
+    {
+     "videoId": "JLD7udZ5SCY",
+     "title": "This Phone can SEE in the DARK!",
+     "published": "2023-04-26T16:31:45+00:00",
+     "views": "2618687",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Mumbo Jumbo",
    "channelId": "UChFur_NwVSbUozOcF_F2kMg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Mumbo Jumbo",
+   "videos": [
+    {
+     "videoId": "W_C7UJoYPGU",
+     "title": "FINAL LIFE: End of an era",
+     "published": "2026-12-18T18:15:05+00:00",
+     "views": "531264",
+     "short": false
+    },
+    {
+     "videoId": "XelyN3iVIJA",
+     "title": "FINAL LIFE: Episode 7 - i tried",
+     "published": "2026-12-11T15:00:13+00:00",
+     "views": "1287519",
+     "short": false
+    },
+    {
+     "videoId": "EKcs-6THZh0",
+     "title": "FINAL LIFE: Episode 6 - Panic",
+     "published": "2026-12-04T15:00:19+00:00",
+     "views": "1296042",
+     "short": false
+    },
+    {
+     "videoId": "nIBBRkgSYPs",
+     "title": "Hermitcraft 11: Episode 33 - Friends?",
+     "published": "2026-12-02T19:00:18+00:00",
+     "views": "1386979",
+     "short": false
+    },
+    {
+     "videoId": "QE-egKoAnAo",
+     "title": "FINAL LIFE: Episode 5 - ACCEPT YOUR FATE",
+     "published": "2026-11-27T15:00:05+00:00",
+     "views": "1533967",
+     "short": false
+    },
+    {
+     "videoId": "mMeM8kY_tu8",
+     "title": "Hermitcraft 11: Episode 32 - it's too big",
+     "published": "2026-11-25T20:00:12+00:00",
+     "views": "1571829",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Nick DiGiovanni",
@@ -216,42 +1305,42 @@
      "videoId": "BHmIUtDT9Es",
      "title": "Secret Christmas Cookies",
      "published": "2026-12-18T14:00:19+00:00",
-     "views": "3149555",
+     "views": "4325226",
      "short": true
     },
     {
      "videoId": "D8Cq6mFNfBs",
      "title": "Everything I Ate In 2026",
      "published": "2026-12-15T14:00:28+00:00",
-     "views": "17682148",
+     "views": "18222521",
      "short": true
     },
     {
      "videoId": "DrMw8fOxTGk",
      "title": "I Ate At Every Country’s Best Restaurant",
      "published": "2026-11-28T17:00:11+00:00",
-     "views": "27967115",
+     "views": "28064031",
      "short": false
     },
     {
      "videoId": "mJEv9rk5Uqw",
      "title": "World’s Best Street Foods",
      "published": "2026-11-22T14:00:27+00:00",
-     "views": "19932117",
+     "views": "19987478",
      "short": true
     },
     {
      "videoId": "9ZqdgmaO6gM",
      "title": "What Can You Cook With $10,000?",
      "published": "2026-11-07T17:00:35+00:00",
-     "views": "38833260",
+     "views": "38898002",
      "short": false
     },
     {
      "videoId": "HE_rKC9B6BY",
      "title": "MasterChef Potatoes",
      "published": "2026-11-01T14:00:35+00:00",
-     "views": "37054124",
+     "views": "37110966",
      "short": true
     }
    ],
@@ -260,98 +1349,788 @@
   {
    "name": "Ryan Trahan",
    "channelId": "UCnmGIkw-KdI0W5siakKPKog",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Ryan Trahan",
+   "videos": [
+    {
+     "videoId": "k_bIJIvZZoQ",
+     "title": "awww 🥹",
+     "published": "2026-12-02T23:41:06+00:00",
+     "views": "696667",
+     "short": true
+    },
+    {
+     "videoId": "lJnbZcf7hNY",
+     "title": "I waited all year for this #YouTubeRecap #YouTubePartner",
+     "published": "2026-12-01T14:00:22+00:00",
+     "views": "529529",
+     "short": true
+    },
+    {
+     "videoId": "VmqwfEw4UoU",
+     "title": "I Stayed in Waterpark Hotels",
+     "published": "2026-11-07T16:00:07+00:00",
+     "views": "17669383",
+     "short": false
+    },
+    {
+     "videoId": "vroqHuGePJg",
+     "title": "Halloween prank",
+     "published": "2026-10-30T14:00:31+00:00",
+     "views": "1456744",
+     "short": true
+    },
+    {
+     "videoId": "RnSYku72hEI",
+     "title": "running with Grayson 🥹",
+     "published": "2026-10-08T18:56:53+00:00",
+     "views": "31620384",
+     "short": true
+    },
+    {
+     "videoId": "TTY6zULI8JQ",
+     "title": "update",
+     "published": "2026-09-19T14:52:37+00:00",
+     "views": "5558614",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Sage Ellenwood",
    "channelId": "UC2WkGqcgFTQ__n10gWyUB6g",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Sage Ellenwood",
+   "videos": [
+    {
+     "videoId": "fH0M4DWOnGU",
+     "title": "LWP 2020 Graduation",
+     "published": "2020-06-09T21:40:08+00:00",
+     "views": "119",
+     "short": false
+    },
+    {
+     "videoId": "v1_7T8e5aYs",
+     "title": "3.7 Fillets",
+     "published": "2019-10-24T18:49:59+00:00",
+     "views": "5",
+     "short": false
+    },
+    {
+     "videoId": "B-sAVw8QADU",
+     "title": "3.6 Holes from Sketch",
+     "published": "2019-10-24T18:44:06+00:00",
+     "views": "6",
+     "short": false
+    },
+    {
+     "videoId": "JqnA94cUgf0",
+     "title": "3.5 Holes",
+     "published": "2019-10-24T15:26:32+00:00",
+     "views": "2",
+     "short": false
+    },
+    {
+     "videoId": "gqJGQYyLcBc",
+     "title": "3.4 MIrror",
+     "published": "2019-10-24T15:22:18+00:00",
+     "views": "6",
+     "short": false
+    },
+    {
+     "videoId": "pbMgvamddag",
+     "title": "3.3 Extrude with Cut Option",
+     "published": "2019-10-24T15:20:37+00:00",
+     "views": "4",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Sam from Wendover",
    "channelId": "UCDA1X6RrhzZQOHOGvC3KsWg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Sam from Wendover",
+   "videos": [
+    {
+     "videoId": "M2AejLrF0dk",
+     "title": "1 Year and 200,000 Miles of Travel in 6 Minutes",
+     "published": "2019-11-07T16:56:50+00:00",
+     "views": "106820",
+     "short": false
+    },
+    {
+     "videoId": "cNYJH4MQDuo",
+     "title": "Traveling to the US' Most Isolated Territory",
+     "published": "2018-05-08T14:30:01+00:00",
+     "views": "197494",
+     "short": false
+    },
+    {
+     "videoId": "mTpXQmRB3tI",
+     "title": "This Week I Learned to Do a Q&A Video (With Mike Boyd)",
+     "published": "2018-04-19T15:48:40+00:00",
+     "views": "133266",
+     "short": false
+    },
+    {
+     "videoId": "5N3aZTT3TRw",
+     "title": "A Moderately Successful Face Reveal",
+     "published": "2018-03-27T14:30:01+00:00",
+     "views": "341195",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Schoolhouse Homestead",
    "channelId": "UCuVwgTp3Npl_Kx5FsndZ2Jw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Schoolhouse Homestead",
+   "videos": [
+    {
+     "videoId": "jKAEtBJz7RE",
+     "title": "I grew BEADS in the schoolhouse garden!",
+     "published": "2026-12-16T20:06:49+00:00",
+     "views": "70705",
+     "short": true
+    },
+    {
+     "videoId": "9Hr6tih3IvM",
+     "title": "A basement update that took a VERY unexpected turn… 😅",
+     "published": "2026-12-10T20:08:18+00:00",
+     "views": "119133",
+     "short": true
+    },
+    {
+     "videoId": "fe4GA2hjCTw",
+     "title": "Christmas tour of the schoolhouse!",
+     "published": "2026-12-05T15:03:37+00:00",
+     "views": "49736",
+     "short": true
+    },
+    {
+     "videoId": "miOiym3a5TU",
+     "title": "Building an outdoor restaurant in the middle of nowhere 🌲🍽️",
+     "published": "2026-11-28T20:36:54+00:00",
+     "views": "32436",
+     "short": true
+    },
+    {
+     "videoId": "No-15frVVgI",
+     "title": "A tiny cooking academy in the schoolhouse!",
+     "published": "2026-11-24T20:38:52+00:00",
+     "views": "42708",
+     "short": true
+    },
+    {
+     "videoId": "EpUvBcn5S2g",
+     "title": "What Christmas Looks Like Inside a 112-Year-Old Schoolhouse (FULL Holiday Tour! 🎄)",
+     "published": "2026-11-19T18:00:08+00:00",
+     "views": "435009",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Shiloh & Bros",
    "channelId": "UCn3AViOfcFN4zIICMC5hvPg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Shiloh & Bros",
+   "videos": [
+    {
+     "videoId": "Fnm9uOL_nO8",
+     "title": "Animal Hospital Music Video - ANOMALIES",
+     "published": "2026-12-19T01:12:50+00:00",
+     "views": "265515",
+     "short": false
+    },
+    {
+     "videoId": "9mtN1fWhE0E",
+     "title": "If Among Us Had a Time Loop",
+     "published": "2026-12-18T14:59:15+00:00",
+     "views": "1902434",
+     "short": false
+    },
+    {
+     "videoId": "sFr789TlKXA",
+     "title": "Animal Hospital In Real Life 2",
+     "published": "2026-12-11T15:04:42+00:00",
+     "views": "4710005",
+     "short": false
+    },
+    {
+     "videoId": "Qu010BiSbI4",
+     "title": "If Water Fights Were Battle Royales SQUADS",
+     "published": "2026-11-26T15:13:00+00:00",
+     "views": "5698799",
+     "short": false
+    },
+    {
+     "videoId": "8-PRgOcGu_w",
+     "title": "We Built FNAF 3 in real life! Watch the full  Video out now! #fivenightsatfreddys",
+     "published": "2026-11-20T23:50:41+00:00",
+     "views": "1365442",
+     "short": true
+    },
+    {
+     "videoId": "K65ANS5KF5I",
+     "title": "Why is Springtrap this way? Full FNAF 3 video out now!",
+     "published": "2026-11-18T15:59:05+00:00",
+     "views": "1592230",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "ShortCircuit",
    "channelId": "UCdBK94H6oZT2Q7l0-b0xmMg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "ShortCircuit",
+   "videos": [
+    {
+     "videoId": "m8l-7hBhFA8",
+     "title": "The PlayStation Access Controller is Almost Perfect...",
+     "published": "2026-12-18T19:11:25+00:00",
+     "views": "56852",
+     "short": true
+    },
+    {
+     "videoId": "ODoPYVVjAio",
+     "title": "Keyboards Cost How Much? - Angry Miao CYBERBOARD AI",
+     "published": "2026-12-17T20:22:24+00:00",
+     "views": "70503",
+     "short": false
+    },
+    {
+     "videoId": "F5o6BPkrn7w",
+     "title": "Damnnn Sonyyy - INZONE M10S II",
+     "published": "2026-12-16T18:52:39+00:00",
+     "views": "119895",
+     "short": false
+    },
+    {
+     "videoId": "GbMm1QJGZKM",
+     "title": "Who Needs LTTStore.com - xTool Apparel Printer",
+     "published": "2026-12-13T20:51:58+00:00",
+     "views": "235086",
+     "short": false
+    },
+    {
+     "videoId": "0jGCaBk27Uo",
+     "title": "Sony Won’t Sell You This Phone - Xperia 1 VIII",
+     "published": "2026-12-12T20:08:48+00:00",
+     "views": "520121",
+     "short": false
+    },
+    {
+     "videoId": "cUNCppVqIP8",
+     "title": "The worst of both worlds - Fitbit Edge",
+     "published": "2026-12-11T19:11:19+00:00",
+     "views": "97892",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Silver Creek Audio",
    "channelId": "UC2e3STCVOsyu75posxi0Nxg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Silver Creek Audio",
+   "videos": [
+    {
+     "videoId": "-9VDaUknp6Y",
+     "title": "The hidden reason your iPad mixer drops out mid show",
+     "published": "2026-12-18T14:00:19+00:00",
+     "views": "2335",
+     "short": true
+    },
+    {
+     "videoId": "1FOcGvIv7es",
+     "title": "Dustin Radtke Sound & Silver Creek Audio Talk Shop",
+     "published": "2026-12-11T16:05:49+00:00",
+     "views": "5531",
+     "short": false
+    },
+    {
+     "videoId": "D2g-AZ34uZ0",
+     "title": "Scott Uhl Flew In to Judge My Audio Rack",
+     "published": "2026-12-09T15:00:24+00:00",
+     "views": "71687",
+     "short": false
+    },
+    {
+     "videoId": "wh6VX0e6zV8",
+     "title": "My Gear Failed an Hour Before the Gig - Here's What I Did",
+     "published": "2026-12-02T15:00:07+00:00",
+     "views": "86856",
+     "short": false
+    },
+    {
+     "videoId": "ZP1xlP7KeME",
+     "title": "The Client Had One Rule: No Cords",
+     "published": "2026-11-18T15:00:11+00:00",
+     "views": "177750",
+     "short": false
+    },
+    {
+     "videoId": "2TmLqLiDWwY",
+     "title": "Live Audio YouTubers Stream #2",
+     "published": "2026-11-18T14:57:03+00:00",
+     "views": "3299",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Solidarity",
    "channelId": "UC6XAct-Bus4x3mYz3VC_HUw",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Solidarity",
+   "videos": [
+    {
+     "videoId": "JevZlNsFCuM",
+     "title": "My FINAL Chance... | Final Life | Finale",
+     "published": "2026-12-18T18:15:18+00:00",
+     "views": "153931",
+     "short": false
+    },
+    {
+     "videoId": "VAG0Vh9hULI",
+     "title": "ACCIDENTALLY MAKING ENEMIES! | Final Life | #7",
+     "published": "2026-12-11T16:45:34+00:00",
+     "views": "251060",
+     "short": false
+    },
+    {
+     "videoId": "V__0pisHrmw",
+     "title": "Minecraft, But MOBS Are 100x!",
+     "published": "2026-12-09T18:14:44+00:00",
+     "views": "175717",
+     "short": false
+    },
+    {
+     "videoId": "XzxDs9x-ZTs",
+     "title": "It Was Always Going To Be Like This Jim... | Final Life | #6",
+     "published": "2026-12-04T16:32:19+00:00",
+     "views": "470707",
+     "short": false
+    },
+    {
+     "videoId": "CK8u_re8saw",
+     "title": "Am I EVEN MORE Washed!? 🫣😳",
+     "published": "2026-12-03T19:08:32+00:00",
+     "views": "39271",
+     "short": true
+    },
+    {
+     "videoId": "zTMNw1YeF4c",
+     "title": "A life series member knocks on my door.. 💚💛❤️",
+     "published": "2026-12-01T19:25:21+00:00",
+     "views": "184236",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Stam1o",
    "channelId": "UCjGI9kWkJlU_lyGvm_DVMMg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Stam1o",
+   "videos": [
+    {
+     "videoId": "tUeWY33j74g",
+     "title": "I Dug 140,000+ blocks just for a Nether Portal...",
+     "published": "2026-11-08T14:15:01+00:00",
+     "views": "37577",
+     "short": false
+    },
+    {
+     "videoId": "IhlyXU7j5U4",
+     "title": "Starting my MEGA BASE in Minecraft Create Mod",
+     "published": "2026-09-03T13:15:15+00:00",
+     "views": "66158",
+     "short": false
+    },
+    {
+     "videoId": "pfBh5vvUwac",
+     "title": "I Built a COLOR FACTORY in Minecraft Create Mod",
+     "published": "2026-08-13T13:15:29+00:00",
+     "views": "31943",
+     "short": false
+    },
+    {
+     "videoId": "lbjx_xUl9MY",
+     "title": "Starting over in Minecraft Create Mod",
+     "published": "2026-08-06T13:15:01+00:00",
+     "views": "65834",
+     "short": false
+    },
+    {
+     "videoId": "kFgfaHBb7Yc",
+     "title": "I Added LIFE to my Minecraft world with BABY ANIMALS",
+     "published": "2026-07-16T13:15:16+00:00",
+     "views": "17697",
+     "short": false
+    },
+    {
+     "videoId": "tqI0FKYUPos",
+     "title": "How I made Happy Ghasts USEFUL in my Minecraft World",
+     "published": "2026-07-02T13:15:04+00:00",
+     "views": "15075",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Sticks",
    "channelId": "UCVun3IyFIh6AsEMV11zlVHg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Sticks",
+   "videos": [
+    {
+     "videoId": "7M0KSis-f9E",
+     "title": "We Surprised 1 Subscriber With Their Dream Job",
+     "published": "2026-12-15T01:59:12+00:00",
+     "views": "22021",
+     "short": true
+    },
+    {
+     "videoId": "Z4t8-Uhk2gQ",
+     "title": "We Honored Technoblade With His Own Movie",
+     "published": "2026-11-22T18:51:36+00:00",
+     "views": "3087245",
+     "short": false
+    },
+    {
+     "videoId": "ZGYi_JjKhfE",
+     "title": "If Technoblade's Life Was a Movie...",
+     "published": "2026-10-31T15:00:07+00:00",
+     "views": "8011888",
+     "short": false
+    },
+    {
+     "videoId": "116qrAcSKSA",
+     "title": "We Snuck Our Movie Into Theaters",
+     "published": "2026-10-03T00:06:01+00:00",
+     "views": "119946",
+     "short": true
+    },
+    {
+     "videoId": "JFPz8HnqYWo",
+     "title": "We Surprised 8 YouTubers With Movies",
+     "published": "2026-09-22T16:46:00+00:00",
+     "views": "49153",
+     "short": true
+    },
+    {
+     "videoId": "l_N7AssXmYc",
+     "title": "We Tricked Hollywood Into Buying Our $1 Movie",
+     "published": "2026-09-10T19:51:09+00:00",
+     "views": "1088678",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Swami 3",
    "channelId": "UCZTQI0QlKd1dBAN5ku3bwLQ",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Swami 3",
+   "videos": [
+    {
+     "videoId": "qy1C5pmHm6A",
+     "title": "POV: introducing your family to Snarky Puppy for the holidays (I think they liked it!)",
+     "published": "2026-12-18T23:03:39+00:00",
+     "views": "1522",
+     "short": true
+    },
+    {
+     "videoId": "GtHlpYR9LVk",
+     "title": "Getting @charlieputh comparisons in the “Part of Me” comments is wild. 😂 #charlieputh",
+     "published": "2026-12-16T21:08:13+00:00",
+     "views": "1801",
+     "short": true
+    },
+    {
+     "videoId": "nFkZ1PmDbDw",
+     "title": "Happy Holidays from Swami 3 🎄",
+     "published": "2026-12-14T22:59:25+00:00",
+     "views": "2405",
+     "short": true
+    },
+    {
+     "videoId": "0Egbn6Xc9OM",
+     "title": "Noah is channeling his best Steph Curry & Golden State Warrors impression at Chase Center!",
+     "published": "2026-12-11T22:45:54+00:00",
+     "views": "1933",
+     "short": true
+    },
+    {
+     "videoId": "Z3jpJORvcmk",
+     "title": "The music video for This Is The Spark is out now! The Spark streaming on Amazon Prime in India now!",
+     "published": "2026-12-09T23:00:18+00:00",
+     "views": "2918",
+     "short": true
+    },
+    {
+     "videoId": "KbkGG9JUbC0",
+     "title": "Our song “Hero” acoustic. Question for you at the end 😂",
+     "published": "2026-12-07T23:00:13+00:00",
+     "views": "2917",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "Taskmaster",
    "channelId": "UCT5C7yaO3RVuOgwP8JVAujQ",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Taskmaster",
+   "videos": [
+    {
+     "videoId": "z2naewLwrZM",
+     "title": "Bags packed. Taxi booked. Tickets on sale. Greg's very excited to spend time with Alex. Allegedly.",
+     "published": "2026-12-17T17:16:18+00:00",
+     "views": "40002",
+     "short": true
+    },
+    {
+     "videoId": "ETcGR6PNgks",
+     "title": "On the fourth day of Taskmas, Greg Davies gave to me... #taskmaster",
+     "published": "2026-12-17T11:17:07+00:00",
+     "views": "41656",
+     "short": true
+    },
+    {
+     "videoId": "jPkCGDKMd-k",
+     "title": "The Story Of... The Greg Portraits | Taskmaster",
+     "published": "2026-12-15T19:00:33+00:00",
+     "views": "430324",
+     "short": false
+    },
+    {
+     "videoId": "YuqLIl6GSlM",
+     "title": "Taskmaster: Live on Stage - THE WORLD TOUR | Announcement Trailer",
+     "published": "2026-12-09T17:00:54+00:00",
+     "views": "436555",
+     "short": false
+    },
+    {
+     "videoId": "TS0b4eiWJr8",
+     "title": "REECE SHEARSMITH Creates His Ultimate Taskmaster Episode | Taskmaster",
+     "published": "2026-12-06T18:00:28+00:00",
+     "views": "156145",
+     "short": false
+    },
+    {
+     "videoId": "wO-vnRjXVDs",
+     "title": "Wherever Little Alex Horne travels, there are tasks to be done.",
+     "published": "2026-12-02T17:00:32+00:00",
+     "views": "83171",
+     "short": true
+    }
+   ],
+   "live": null
   },
   {
    "name": "WAN Show",
    "channelId": "UCVlfe3MRSCZSeIWByrWHhkg",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "WAN Show",
+   "videos": [
+    {
+     "videoId": "O5Hv6InVoG8",
+     "title": "The Biggest Media Hack In 15 Years - WAN Show December 18, 2026",
+     "published": "2026-12-18T23:36:44+00:00",
+     "views": "140742",
+     "short": false
+    },
+    {
+     "videoId": "Ii0IuJ2RI2w",
+     "title": "Microsoft Fixed Windows Search - WAN Show December 11, 2026",
+     "published": "2026-12-12T03:10:47+00:00",
+     "views": "364217",
+     "short": false
+    },
+    {
+     "videoId": "Z8Jzv3eXy30",
+     "title": "Is Jensen Going To Jail? - WAN Show December 4, 2026",
+     "published": "2026-12-05T04:31:47+00:00",
+     "views": "340539",
+     "short": false
+    },
+    {
+     "videoId": "i5mxp19n7m8",
+     "title": "GTA6 Is Playable On PC - WAN Show November 27, 2026",
+     "published": "2026-11-28T03:30:54+00:00",
+     "views": "351033",
+     "short": false
+    },
+    {
+     "videoId": "aKX_sxBEi4Y",
+     "title": "Black Friday Came Early - WAN Show November 20, 2026",
+     "published": "2026-11-21T06:11:58+00:00",
+     "views": "373965",
+     "short": false
+    },
+    {
+     "videoId": "-FTdaQT6P9w",
+     "title": "NVIDIA CEO’s Leadership Ends with a Bang! - WAN Show November 13, 2026",
+     "published": "2026-11-14T04:28:41+00:00",
+     "views": "455941",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Wendover Productions",
    "channelId": "UC9RM-iSvTu1uPJb8X5yp3EQ",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Wendover Productions",
+   "videos": [
+    {
+     "videoId": "s03YMVDpryA",
+     "title": "China’s Growing Influence in the Amazon",
+     "published": "2026-12-16T16:30:09+00:00",
+     "views": "362990",
+     "short": false
+    },
+    {
+     "videoId": "uyCqyj-MDNg",
+     "title": "The Decay of the National Park Service",
+     "published": "2026-12-01T17:43:19+00:00",
+     "views": "958081",
+     "short": false
+    },
+    {
+     "videoId": "HDfFSvCD8j0",
+     "title": "The Airport Lounge Race",
+     "published": "2026-11-21T18:25:31+00:00",
+     "views": "1191734",
+     "short": false
+    },
+    {
+     "videoId": "Fz9vY4DVCQ8",
+     "title": "Why There Are So Many Different Hotel Brands",
+     "published": "2026-11-06T21:26:59+00:00",
+     "views": "1380383",
+     "short": false
+    },
+    {
+     "videoId": "2hx9r7JE6mg",
+     "title": "Waymo vs Tesla",
+     "published": "2026-10-30T14:30:07+00:00",
+     "views": "1073638",
+     "short": false
+    },
+    {
+     "videoId": "vIGub9r4a2o",
+     "title": "America's Most Illegal Military Base",
+     "published": "2026-10-21T16:08:51+00:00",
+     "views": "1030511",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Zip Tie Tech",
    "channelId": "UCUpt_5O1vYpWAGg77iNMQXA",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Zip Tie Tech",
+   "videos": [
+    {
+     "videoId": "JVUBl2i3LxE",
+     "title": "The Laptop For Huge Nerds",
+     "published": "2026-12-16T21:36:51+00:00",
+     "views": "80441",
+     "short": false
+    },
+    {
+     "videoId": "G-b8W3sIoTI",
+     "title": "THE 3D Printer",
+     "published": "2026-11-27T16:55:01+00:00",
+     "views": "588675",
+     "short": false
+    },
+    {
+     "videoId": "rYHcgCmj9us",
+     "title": "The Most Interesting Laptop of 2026",
+     "published": "2026-11-10T14:57:47+00:00",
+     "views": "403512",
+     "short": false
+    },
+    {
+     "videoId": "nwW1mP3L9fQ",
+     "title": "THE Racing Sim",
+     "published": "2026-10-13T17:05:40+00:00",
+     "views": "695854",
+     "short": false
+    },
+    {
+     "videoId": "NzNYMaQ6xGc",
+     "title": "iPhone 18 Pro - Android Users Perspective",
+     "published": "2026-10-03T17:52:42+00:00",
+     "views": "539037",
+     "short": false
+    },
+    {
+     "videoId": "7esghPP09B8",
+     "title": "I Can Scan ANYTHING!",
+     "published": "2026-09-04T18:35:25+00:00",
+     "views": "333453",
+     "short": false
+    }
+   ],
+   "live": null
   },
   {
    "name": "Zip Tie Tuning",
    "channelId": "UCWqW23Ko6dbscptZYyQE-8A",
-   "resolvedTitle": null,
-   "videos": []
+   "resolvedTitle": "Zip Tie Tuning",
+   "videos": [
+    {
+     "videoId": "0yZdHvb6t_8",
+     "title": "This was Supposed to be Easy….",
+     "published": "2026-12-10T18:50:13+00:00",
+     "views": "427392",
+     "short": false
+    },
+    {
+     "videoId": "zNrxDXEX6bE",
+     "title": "Fixing our M3's Biggest Issue",
+     "published": "2026-11-23T17:09:06+00:00",
+     "views": "377038",
+     "short": false
+    },
+    {
+     "videoId": "CAYiSscwg50",
+     "title": "I See Why This Doubles My Car’s Value….",
+     "published": "2026-11-17T16:58:30+00:00",
+     "views": "690963",
+     "short": false
+    },
+    {
+     "videoId": "cXDY0AvVMj4",
+     "title": "How to Install a Dash Cam",
+     "published": "2026-11-06T19:35:44+00:00",
+     "views": "90958",
+     "short": true
+    },
+    {
+     "videoId": "yJgmQmookQ8",
+     "title": "The Coolest Toyota at SEMA",
+     "published": "2026-11-03T13:00:03+00:00",
+     "views": "77824",
+     "short": true
+    },
+    {
+     "videoId": "U-r8_4Kj_5o",
+     "title": "The Best Sounding Work Truck",
+     "published": "2026-10-29T16:35:29+00:00",
+     "views": "716979",
+     "short": false
+    }
+   ],
+   "live": null
   }
  ]
 }
