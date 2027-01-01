@@ -62,6 +62,7 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 #start h1{font:900 clamp(64px,15vw,300px)/.78 "Big Shoulders Display",sans-serif;margin:0}
 #start ol{padding-left:1.2em;margin:0 0 24px;font-size:clamp(17px,1.5vw,26px);display:grid;gap:.6em}
 #go{font-size:clamp(20px,2vw,32px);min-height:72px;padding:0 36px;background:var(--sun)}
+#say{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);background:#000c;color:#fff;padding:.4em 1em;border-radius:8px;font-size:clamp(18px,1.8vw,38px);opacity:0;transition:opacity .35s;pointer-events:none;z-index:11}
 #dip{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 #note{position:absolute;right:12px;top:10px;font-size:15px;background:#0004;padding:3px 10px;border-radius:4px}
@@ -81,8 +82,8 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 </div>
 <div id="bar"><span>Sound</span><button class="q" data-snd="0">New York</button><button class="q" data-snd="1">London</button><button class="q" data-snd="2">Sydney</button><button class="q" data-snd="3">Disney</button>
 <button id="bSetup">Set up timing</button><button id="bReh">Rehearse midnight</button><button class="q" id="bSpot">Spotify playlist</button><button class="q" id="bAuto">Switch cameras at midnight</button><button id="bFull">Full screen</button></div>
-<div id="sp"><div id="spot"></div></div><div id="dip"></div><canvas id="fx"></canvas>
-<div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start. It goes full screen by itself. Move the mouse over the red panel to bring the buttons back.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li><li>Stream Deck or keyboard: <b>1</b> clock, <b>2</b> split screen, <b>3</b> one stream full screen, <b>4</b> next stream, <b>5</b> two by two, <b>6</b> Spotify playlist on or off.</li><li>Just after midnight it fades between the cities in time with the song. Press any view key to take over.</li></ol><button id="go">Start</button></div></div>
+<div id="sp"><div id="spot"></div></div><div id="say" role="status"></div><div id="dip"></div><canvas id="fx"></canvas>
+<div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start. It goes full screen by itself. Move the mouse over the red panel to bring the buttons back.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li><li>The deck or keyboard picks the view, the stream and the sound. Keyboard: <b>1</b> to <b>5</b>, <b>Q W E R T</b> and <b>Z X C V B</b>.</li><li>Just after midnight it fades between the cities in time with the song. Press any view or stream key to take over.</li></ol><button id="go">Start</button></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <script>
@@ -97,7 +98,7 @@ const DEF=[
 let save={};try{save=JSON.parse(localStorage.getItem('nye27')||'{}')}catch{}
 save.cal??={};save.swap??={};
 const store=()=>{try{localStorage.setItem('nye27',JSON.stringify(save))}catch{}};
-let clockFix=0,D=save.manualD??20,sim=null,snd=0,pick=null,big=save.big??0,running=false,find=null,ctx,buf,song=null,quit;
+let clockFix=0,D=save.manualD??20,sim=null,snd=0,pick=save.pick??0,big=save.big??0,running=false,find=null,ctx,buf,song=null,quit;
 const real=()=>Date.now()/1000+clockFix;
 const pageNow=()=>sim?sim.base+P()-sim.t0:real()-D;
 
@@ -127,9 +128,10 @@ function wall(t){ // wall-clock time stamped into the live frame on screen
  const p=pos(t);return t.k==null||p==null?null:p+t.k}
 function rate(t,r){if(t.rate!==r){t.rate=r;t.y.setPlaybackRate(r)}}
 function chase(t,err,seek){ // err>0: video is behind where it should be
- if(t.state===3||P()<t.cool)return;const a=Math.abs(err),dead=t.i===snd&&t.live?.35:.12;
+ if(t.state===3||P()<t.cool){t.es=[];return}
+ (t.es??=[]).push(err);if(t.es.length>3)t.es.shift();err=[...t.es].sort((a,b)=>a-b)[t.es.length>>1];const a=Math.abs(err),dead=t.i===snd&&t.live?.1:.06;
  if(a>(t.live?2.5:1.2)){rate(t,1);t.cool=P()+4;t.y.seekTo(seek,true)}
- else if(a>dead||t.rate!==1&&a>.05&&(err>0)===(t.rate>1))rate(t,err>0?1.25:.75);else rate(t,1)}
+ else if(a>dead||t.rate!==1&&a>.025&&(err>0)===(t.rate>1))rate(t,err>0?1.25:.75);else rate(t,1)}
 function setDelay(){const e=tiles.filter(t=>t.live&&t.edge!=null).map(t=>t.edge+bias(t));if(!e.length)return;
  const need=Math.max(...e)+1.5;D=Math.max(need,save.nyLag??0);if(D>need+20)D=need}
 function stepLive(t){if(t.state!==1){t.since=null;return}t.since??=P();const w=wall(t);if(w==null)return;const raw=real()-w;
@@ -155,7 +157,7 @@ function stepReplay(t){const p=pos(t),dur=t.y.playerInfo?.duration||0;if(p==null
 /* ---------- sound ---------- */
 function sound(){let v=100;const n=pageNow()-T;
  if(n>=0&&n<LYR.dur+6)v=n<4?100-92*n/4:n<LYR.dur+1?8:8+92*(n-LYR.dur-1)/5;
- v=music?0:Math.round(v);const wantSnd=pick??(n>-60&&n<LYR.dur+8?0:tiles[big].cover.hidden&&!tiles[big].dead?big:0);if(wantSnd!==snd){snd=wantSnd;markSnd()}const s=find?find.t.i:snd;if(find)v=100;
+ v=music?0:Math.round(v);snd=tiles[pick].cover.hidden&&!tiles[pick].dead?pick:0;const s=find?find.t.i:snd;if(find)v=100;
  for(const t of tiles){if(!t.ready||t.dead)continue;const x=t.i===s?v:-2,was=t.vol;if(x===was)continue;
   if(was===-1&&x<0){t.vol=x;t.y.mute();continue}
   const from=Math.max(0,was),to=Math.max(0,x),now=from+Math.max(-16,Math.min(16,to-from));
@@ -170,7 +172,7 @@ const PLAYLIST='spotify:playlist:37i9dQZF1DX1YMPNuWL6BX'; // Spotify's New Year'
 let sp=null,music=false,spWant=false,spStarted=false;
 window.onSpotifyIframeApiReady=api=>api.createController($('spot'),{uri:PLAYLIST,width:'100%',height:80},c=>{sp=c;
  c.addListener('playback_update',e=>{const d=e.data||{};music=!d.isPaused&&!d.isBuffering||music&&!d.isPaused;$('bSpot').setAttribute('aria-pressed',music);if(music&&!spWant)c.pause()})});
-function spotify(on){if(!sp)return;spWant=on;document.body.classList.toggle('sp',on||spStarted);if(on){wake();spStarted?sp.resume():sp.play();spStarted=true}else{sp.pause();music=false}$('bSpot').setAttribute('aria-pressed',on)}
+function spotify(on){if(!sp)return;spWant=on;document.body.classList.toggle('sp',on||spStarted);if(on){wake();spStarted?sp.resume():sp.play();spStarted=true}else{sp.pause();music=false}$('bSpot').setAttribute('aria-pressed',on);markSnd();say(on?'Sound: Spotify':'Spotify off')}
 function stepSpotify(){const n=pageNow()-T;if(spWant&&n>-60&&n<LYR.dur+8)spotify(false)}
 
 /* ---------- the red panel ---------- */
@@ -198,7 +200,7 @@ function confetti(){const n=pageNow()-T;if(n<0||n>16){if(bits){bits=null;g2.clea
 /* ---------- midnight director: cut on the first word of a line ---------- */
 let auto=save.auto??true,cue=-1,took=false,before=null;
 const CUES=[[0,0],[2,1],[4,2],[6,3],[8,0],[10,1],[12,2],[14,3]].map(([l,b])=>[SONG_AT+LYR.lines[l][0][1]-.45,'solo',b]).concat([[SONG_AT+LYR.dur-3,'quad',0]]);
-function direct(){const n=pageNow()-T;if(n<0||n>LYR.dur+8){if(cue>=0&&n>0&&!took)pick=null;cue=-1;if(n<0)took=false;return}
+function direct(){const n=pageNow()-T;if(n<0||n>LYR.dur+8){cue=-1;if(n<0)took=false;return}
  if(!auto||took||find)return;const k=CUES.findLastIndex(c=>n>=c[0]);if(k<0||k===cue)return;if(cue<0)before??=[document.body.dataset.view,big];cue=k;
  let[,v,b]=CUES[k];if(tiles[b].dead||!tiles[b].cover.hidden)b=0;$('setup').hidden=true;go(v,b,true)}
 
@@ -250,16 +252,20 @@ function go(v,b,isAuto){const cur=document.body.dataset.view;if(goal[0]===v&&goa
  if(v===cur&&v==='clock'){setBig(b,isAuto);return}
  if(dipT)return;const d=$('dip');d.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards',easing:'ease-in'});
  dipT=setTimeout(()=>{dipT=0;setBig(goal[1],isAuto);view(goal[0]);d.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards',easing:'ease-out'})},320)}
-function setBig(i,auto){big=i;if(auto)pick=0;else{save.big=i;pick=null;store()}let row=1;for(const t of tiles){const m=t.i===i;t.el.classList.toggle('main',m);t.el.style.gridRow=m?'':row++}}
-function markSnd(){document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.snd==snd))}
-function setSnd(i){pick=i;if(!running){snd=i;markSnd()}}
-document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.dataset.snd));setBig(big);snd=big;markSnd();view('split');
+function setBig(i,auto){big=i;if(!auto){save.big=i;store()}let row=1;for(const t of tiles){const m=t.i===i;t.el.classList.toggle('main',m);t.el.style.gridRow=m?'':row++}}
+function markSnd(){document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.snd==pick&&!spWant))}
+function setSnd(i){if(spWant)spotify(false);pick=save.pick=i;store();markSnd();const t=tiles[i];if(running)say('Sound: '+t.name+(t.cover.hidden?'':', once its replay starts'))}
+let sayT;function say(s){const e=$('say');e.textContent=s;e.style.opacity=1;clearTimeout(sayT);sayT=setTimeout(()=>e.style.opacity=0,1800)}
+document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.dataset.snd));setBig(big);markSnd();view('split');
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
-const showAuto=()=>$('bAuto').setAttribute('aria-pressed',auto);showAuto();$('bAuto').onclick=()=>{auto=save.auto=!auto;store();showAuto()};
+const showAuto=()=>$('bAuto').setAttribute('aria-pressed',auto);showAuto();$('bAuto').onclick=()=>{auto=save.auto=!auto;store();showAuto();say('Switch cameras at midnight: '+(auto?'on':'off'))};
 $('bSpot').onclick=()=>spotify(!spWant);$('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyF')return full();
- const n=e.code.match(/^(?:Digit|Numpad)([1-6])$/)?.[1];if(!n||!running||find)return;e.preventDefault();if(n==='6')return spotify(!spWant);$('setup').hidden=true;
- if(n==='4')go(goal[0],(goal[1]+1)%4);else go({1:'clock',2:'split',3:'solo',5:'quad'}[n],goal[1]);if(cue>=0)took=true});
+const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot']};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat||e.metaKey||e.ctrlKey!==e.altKey)return; // plain keys, or control+option from the deck
+ const k=KEYS[e.code];if(!k||!running||find)return;e.preventDefault();const[what,i]=k;
+ if(what==='snd')return setSnd(i);if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
+ $('setup').hidden=true;if(cue>=0)took=true;
+ what==='view'?go(i,goal[1]):go(goal[0]==='split'?'split':'solo',i)});
 // a click inside a video sends the keyboard to YouTube, so take it back a moment later
 setInterval(()=>{const a=document.activeElement;if(a?.tagName==='IFRAME'){a.blur();window.focus()}},800);
 const wake=()=>{document.body.classList.remove('idle');clearTimeout(quit);quit=setTimeout(()=>document.body.classList.add('idle'),3500)};
