@@ -86,7 +86,7 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 <div id="sp"><div id="spot"></div></div><div id="say" role="status"></div><div id="dip"></div><canvas id="fx"></canvas>
 <div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start. It goes full screen by itself. Move the mouse over the red panel to bring the buttons back.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li><li>The deck or keyboard picks the view, the stream and the sound. Keyboard: <b>1</b> to <b>5</b>, <b>Q W E R T</b> and <b>Z X C V B</b>.</li><li>Just after midnight it fades between the cities in time with the song. Press any view or stream key to take over.</li></ol><button id="go">Start</button></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async data-sp></script>
 <script>
 const LYR={"dur":110.73,"lines":[[["Should",5.25,6.0],["auld",6.0,7.125],["ac-",7.125,7.5],["quain-",7.5,8.25],["tance",8.25,9.0],["be",9.0,10.125],["for-",10.125,10.5],["got",10.5,11.25]],[["and",11.25,12.0],["nev-",12.0,13.125],["er",13.125,13.5],["brought",13.5,14.25],["to",14.25,15.0],["mind",15.0,17.25]],[["Should",17.25,18.0],["auld",18.0,19.125],["ac-",19.125,19.5],["quain-",19.5,20.25],["tance",20.25,21.0],["be",21.0,22.125],["for-",22.125,22.5],["got",22.5,23.25]],[["and",23.25,24.0],["days",24.0,25.125],["of",25.125,25.5],["auld",25.5,26.25],["lang",26.25,27.0],["syne",27.0,29.25]],[["For",29.25,30.0],["auld",30.0,31.5],["lang",31.5,33.0],["syne,",33.0,34.125],["my",34.125,34.5],["dear,",34.5,35.25]],[["for",35.25,36.0],["auld",36.0,37.5],["lang",37.5,39.0],["syne",39.0,41.25]],[["We'll",41.25,42.0],["take",42.0,43.125],["a",43.125,43.5],["cup",43.5,44.25],["of",44.25,45.0],["kind-",45.0,46.125],["ness",46.125,46.5],["yet,",46.5,47.25]],[["for",47.25,48.0],["auld",48.0,49.5],["lang",49.5,51.0],["syne",51.0,53.25]],[["And",53.25,54.0],["there's",54.0,55.125],["a",55.125,55.5],["hand,",55.5,56.25],["my",56.25,57.0],["trust-",57.0,58.125],["y",58.125,58.5],["friend,",58.5,59.25]],[["and",59.25,60.0],["give",60.0,61.125],["a",61.125,61.5],["hand",61.5,62.25],["of",62.25,63.0],["thine",63.0,65.25]],[["We'll",65.25,66.0],["take",66.0,67.125],["a",67.125,67.5],["right",67.5,68.25],["good-",68.25,69.0],["will-",69.0,70.125],["ie",70.125,70.5],["waught",70.5,71.25]],[["for",71.25,72.0],["auld",72.0,73.5],["lang",73.5,75.0],["syne",75.0,77.25]],[["For",77.25,78.0],["auld",78.0,79.5],["lang",79.5,81.0],["syne,",81.0,82.125],["my",82.125,82.5],["dear,",82.5,83.25]],[["for",83.25,84.0],["auld",84.0,85.5],["lang",85.5,87.0],["syne",87.0,89.25]],[["We'll",89.25,90.0],["take",90.0,91.125],["a",91.125,91.5],["cup",91.5,92.25],["of",92.25,93.0],["kind-",93.0,94.125],["ness",94.125,94.5],["yet,",94.5,95.25]],[["for",95.25,96.034],["auld",96.034,97.804],["lang",97.804,99.844],["syne",99.844,103.41]]]};
 const T=Number(new URLSearchParams(location.search).get('t0'))||Date.UTC(2027,0,1,5)/1000; // midnight Eastern
@@ -173,11 +173,23 @@ function stopSong(){try{song?.g.stop()}catch{}song=null}
 
 /* ---------- Spotify: replaces the stream sound until a minute before midnight ---------- */
 const PLAYLIST='spotify:playlist:37i9dQZF1DX1YMPNuWL6BX'; // Spotify's New Year's Eve party mix
-let sp=null,music=false,spWant=false,spStarted=false;
-window.onSpotifyIframeApiReady=api=>api.createController($('spot'),{uri:PLAYLIST,width:'100%',height:80},c=>{sp=c;
- c.addListener('playback_update',e=>{const d=e.data||{};music=!d.isPaused&&!d.isBuffering||music&&!d.isPaused;$('bSpot').setAttribute('aria-pressed',music);if(music&&!spWant)c.pause()})});
-function spotify(on){if(!sp)return;spWant=on;document.body.classList.toggle('sp',on||spStarted);if(on){wake();spStarted?sp.resume():sp.play();spStarted=true}else{sp.pause();music=false}$('bSpot').setAttribute('aria-pressed',on);markSnd();say(on?'Sound: Spotify':'Spotify off')}
-function stepSpotify(){const n=pageNow()-T;if(spWant&&n>-60&&n<LYR.dur+8)spotify(false)}
+let sp=null,music=false,spWant=false,spStarted=false,spApi=null,spOk=false,spBorn=performance.now(),spTry=0,spPlayed=0;
+window.onSpotifyIframeApiReady=api=>{spApi=api;bootSpotify()};
+// Spotify's own player sometimes answers with an error page, so a player that never reports ready is thrown away and built again.
+function bootSpotify(){try{sp?.destroy()}catch{}sp=null;spOk=false;spStarted=false;music=false;spPlayed=0;spBorn=performance.now();spTry++;panel();
+ if(!spApi){document.querySelectorAll('script[data-sp]').forEach(x=>x.remove());const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;k.dataset.sp=1;document.head.append(k);return}
+ const d=document.createElement('div');$('sp').replaceChildren(d);
+ spApi.createController(d,{uri:PLAYLIST,width:'100%',height:80},c=>{sp=c;const ok=()=>{if(c!==sp||spOk)return;spOk=true;panel();if(spWant)playSpotify()};
+  c.addListener('ready',ok);
+  c.addListener('playback_update',e=>{if(c!==sp)return;ok();const d=e.data||{};music=!d.isPaused&&!d.isBuffering||music&&!d.isPaused;if(music&&!spWant)c.pause()})})}
+function panel(){document.body.classList.toggle('sp',spOk&&(spWant||spStarted))}
+function playSpotify(){wake();spStarted?sp.resume():sp.play();spStarted=true;spPlayed=performance.now();panel();say('Sound: Spotify')}
+function spotify(on){spWant=on;$('bSpot').setAttribute('aria-pressed',on);
+ if(on){if(spOk)playSpotify();else{say('Spotify is loading. It will start by itself.');if(performance.now()-spBorn>4000)bootSpotify()}}
+ else{if(spOk)sp.pause();music=false;say('Spotify off')}
+ panel();markSnd()}
+function stepSpotify(){const n=pageNow()-T,busy=n>-60&&n<LYR.dur+8;if(spWant&&busy)spotify(false);
+ if(!spOk&&!busy&&spBorn&&performance.now()-spBorn>(spWant?9000:20000)){bootSpotify();if(spWant&&spTry%3==0)say('Spotify still isn\u2019t answering. Trying again.')}}
 
 /* ---------- the red panel ---------- */
 let shown='',line=-1;
