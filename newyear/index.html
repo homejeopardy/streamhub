@@ -16,18 +16,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 #grid{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));height:100vh;height:100dvh;gap:3px}
 .tile{position:relative;background:#0b0b0d;overflow:hidden}
 .tile iframe,.tile .p{position:absolute;inset:0;width:100%;height:100%;border:0}
-#t0{grid-area:1/1/3/3}#t1{grid-area:1/3}#t2{grid-area:2/3}#t3{grid-area:3/3}
+.tile{grid-column:3}.tile.main{grid-area:1/1/3/3}
 .tag{position:absolute;left:10px;top:10px;background:var(--red);padding:3px 10px;border-radius:4px;font-size:clamp(14px,1.15vw,24px);font-weight:700;pointer-events:none;transition:opacity .6s}
 .live .tag{opacity:1}.run.idle .tag{opacity:0}
 .cover{position:absolute;inset:0;background:#26060d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:.1em}
 .cover b{font:900 clamp(30px,4.2vw,90px)/1 "Big Shoulders Display",sans-serif}.cover span{font-size:clamp(14px,1.35vw,28px);max-width:30ch}
 [hidden]{display:none!important}
+/* three views: split (default), solo (the chosen stream fills the screen), clock */
+body[data-view="solo"] .tile.main,body[data-view="clock"] #panel{position:fixed!important;inset:0;height:auto;aspect-ratio:auto;z-index:4}
+body.words[data-view="solo"] .tile.main{bottom:18vh} /* room for the lyrics */
+body.words[data-view="solo"] #panel{position:fixed;inset:auto 0 0;height:18vh;z-index:4}
 #panel{grid-area:3/1/4/3;background:var(--red);position:relative;overflow:hidden;container-type:size;display:grid;place-items:center}
 #clock{text-align:center}
-#clock .n{font:900 62cqh/.86 "Big Shoulders Display",sans-serif;display:flex;justify-content:center}
+#clock .n{font:900 min(62cqh,30cqw)/.86 "Big Shoulders Display",sans-serif;display:flex;justify-content:center}
 #clock .n i{font-style:normal;width:.5em;text-align:center}#clock .n i.c{width:.24em}
-#clock p{margin:3cqh 0 0;font-size:max(14px,7.4cqh)}
-#big{font:900 104cqh/.8 "Big Shoulders Display",sans-serif}
+#clock p{margin:3cqh 0 0;font-size:clamp(14px,7.4cqh,56px)}
+#big{font:900 min(104cqh,46cqw)/.8 "Big Shoulders Display",sans-serif}
 #song{width:100%;padding:0 4cqw;text-align:center}
 #song .now{font-weight:700;font-size:min(23cqh,7cqw);line-height:1.1}#song .next{font-size:min(13cqh,4cqw);opacity:.72;margin-top:5cqh;min-height:1.3em}
 #song .s{transition:color .12s}#song .on{color:var(--sun)}
@@ -56,7 +60,7 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 <div id="grid">
  <div class="tile" id="t0"></div><div class="tile" id="t1"></div><div class="tile" id="t2"></div><div class="tile" id="t3"></div>
  <section id="panel" aria-label="Countdown and lyrics">
-  <div id="clock"><div class="n" id="digits"></div><p id="sub">until midnight, Eastern Time</p></div>
+  <div id="clock"><div class="n" id="digits"></div><p id="sub">until midnight</p></div>
   <div id="big" hidden></div>
   <div id="song" hidden><div class="now"></div><div class="next"></div></div>
   <div id="note" hidden></div>
@@ -67,7 +71,7 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 <div id="bar"><span>Sound</span><button class="q" data-snd="0">New York</button><button class="q" data-snd="1">London</button><button class="q" data-snd="2">Sydney</button><button class="q" data-snd="3">Disney</button>
 <button id="bSetup">Set up timing</button><button id="bReh">Rehearse midnight</button><button id="bFull">Full screen</button></div>
 <canvas id="fx"></canvas>
-<div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start, then Full screen. Move the mouse over the red panel to bring the buttons back.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li></ol><button id="go">Start</button></div></div>
+<div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start, then Full screen. Move the mouse over the red panel to bring the buttons back.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li><li>Stream Deck or keyboard: <b>1</b> clock, <b>2</b> split screen, <b>3</b> one stream full screen, <b>4</b> next stream.</li></ol><button id="go">Start</button></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const LYR={"dur":110.73,"lines":[[["Should",5.25,6.0],["auld",6.0,7.125],["ac-",7.125,7.5],["quain-",7.5,8.25],["tance",8.25,9.0],["be",9.0,10.125],["for-",10.125,10.5],["got",10.5,11.25]],[["and",11.25,12.0],["nev-",12.0,13.125],["er",13.125,13.5],["brought",13.5,14.25],["to",14.25,15.0],["mind",15.0,17.25]],[["Should",17.25,18.0],["auld",18.0,19.125],["ac-",19.125,19.5],["quain-",19.5,20.25],["tance",20.25,21.0],["be",21.0,22.125],["for-",22.125,22.5],["got",22.5,23.25]],[["and",23.25,24.0],["days",24.0,25.125],["of",25.125,25.5],["auld",25.5,26.25],["lang",26.25,27.0],["syne",27.0,29.25]],[["For",29.25,30.0],["auld",30.0,31.5],["lang",31.5,33.0],["syne,",33.0,34.125],["my",34.125,34.5],["dear,",34.5,35.25]],[["for",35.25,36.0],["auld",36.0,37.5],["lang",37.5,39.0],["syne",39.0,41.25]],[["We'll",41.25,42.0],["take",42.0,43.125],["a",43.125,43.5],["cup",43.5,44.25],["of",44.25,45.0],["kind-",45.0,46.125],["ness",46.125,46.5],["yet,",46.5,47.25]],[["for",47.25,48.0],["auld",48.0,49.5],["lang",49.5,51.0],["syne",51.0,53.25]],[["And",53.25,54.0],["there's",54.0,55.125],["a",55.125,55.5],["hand,",55.5,56.25],["my",56.25,57.0],["trust-",57.0,58.125],["y",58.125,58.5],["friend,",58.5,59.25]],[["and",59.25,60.0],["give",60.0,61.125],["a",61.125,61.5],["hand",61.5,62.25],["of",62.25,63.0],["thine",63.0,65.25]],[["We'll",65.25,66.0],["take",66.0,67.125],["a",67.125,67.5],["right",67.5,68.25],["good-",68.25,69.0],["will-",69.0,70.125],["ie",70.125,70.5],["waught",70.5,71.25]],[["for",71.25,72.0],["auld",72.0,73.5],["lang",73.5,75.0],["syne",75.0,77.25]],[["For",77.25,78.0],["auld",78.0,79.5],["lang",79.5,81.0],["syne,",81.0,82.125],["my",82.125,82.5],["dear,",82.5,83.25]],[["for",83.25,84.0],["auld",84.0,85.5],["lang",85.5,87.0],["syne",87.0,89.25]],[["We'll",89.25,90.0],["take",90.0,91.125],["a",91.125,91.5],["cup",91.5,92.25],["of",92.25,93.0],["kind-",93.0,94.125],["ness",94.125,94.5],["yet,",94.5,95.25]],[["for",95.25,96.034],["auld",96.034,97.804],["lang",97.804,99.844],["syne",99.844,103.41]]]};
@@ -81,7 +85,7 @@ const DEF=[
 let save={};try{save=JSON.parse(localStorage.getItem('nye27')||'{}')}catch{}
 save.cal??={};save.swap??={};
 const store=()=>{try{localStorage.setItem('nye27',JSON.stringify(save))}catch{}};
-let clockFix=0,D=save.manualD??20,sim=null,snd=0,running=false,find=null,ctx,buf,song=null,quit;
+let clockFix=0,D=save.manualD??20,sim=null,snd=0,pick=null,big=save.big??0,running=false,find=null,ctx,buf,song=null,quit;
 const real=()=>Date.now()/1000+clockFix;
 const pageNow=()=>sim?sim.base+P()-sim.t0:real()-D;
 
@@ -137,7 +141,7 @@ function stepReplay(t){const p=pos(t),dur=t.y.playerInfo?.duration||0;if(p==null
 /* ---------- sound ---------- */
 function sound(){let v=100;const n=pageNow()-T;
  if(n>=0&&n<LYR.dur+6)v=n<4?100-92*n/4:n<LYR.dur+1?8:8+92*(n-LYR.dur-1)/5;
- v=Math.round(v);const s=find?find.t.i:snd;if(find)v=100;
+ v=Math.round(v);const wantSnd=pick??(tiles[big].cover.hidden&&!tiles[big].dead?big:0);if(wantSnd!==snd){snd=wantSnd;markSnd()}const s=find?find.t.i:snd;if(find)v=100;
  for(const t of tiles){if(!t.ready||t.dead)continue;const x=t.i===s?v:-2;if(x!==t.vol){t.vol=x;if(x<0)t.y.mute();else{t.y.unMute();t.y.setVolume(x)}}}}
 function stepSong(){const n=pageNow()-T-SONG_AT;if(!buf||find)return;
  if(!song&&n>-1.5&&n<LYR.dur-3){const g=ctx.createBufferSource();g.buffer=buf;g.connect(ctx.destination);const at=ctx.currentTime+Math.max(0,-n);g.start(at,Math.max(0,n));song={g,zero:at-Math.max(0,n)}}}
@@ -149,10 +153,10 @@ let shown='',line=-1;
 function show(id){for(const x of['clock','big','song'])$(x).hidden=x!==id}
 function digits(s){if(s===shown)return;shown=s;$('digits').innerHTML=[...s].map(c=>`<i class="${c===':'?'c':''}">${c}</i>`).join('')}
 const syl=l=>l.map((s,i)=>`<span class="s" data-a="${s[1]}">${s[0].replace(/-$/,'')}</span>${s[0].endsWith('-')&&s[0].length>1?'':' '}`).join('');
-function panel(){const n=pageNow()-T,left=Math.ceil(-n);
+function panel(){const n=pageNow()-T,left=Math.ceil(-n);document.body.classList.toggle('words',!!song&&songT()>LYR.lines[0][0][1]-1.6&&songT()<LYR.lines.at(-1).at(-1)[2]+.15);
  $('note').hidden=!sim;if(sim)$('note').textContent='Rehearsal';
  if(left>10){show('clock');const h=left/3600|0,m=(left/60|0)%60,s=left%60,z=x=>String(x).padStart(2,'0');digits((h?h+':':'')+(h?z(m):m)+':'+z(s));
-  $('sub').textContent=`until midnight, Eastern Time. This screen runs ${Math.round(D)} seconds behind your phone.`;return}
+  return}
  if(left>0){show('big');$('big').textContent=left;return}
  const st=songT(),L=LYR.lines;let i=L.findIndex(l=>st<l.at(-1)[2]+.15);
  if(song&&st>L[0][0][1]-1.6&&i>=0){show('song');const b=$('song');if(i!==line){line=i;b.children[0].innerHTML=syl(L[i]);b.children[1].textContent=L[i+1]?L[i+1].map(s=>s[0].endsWith('-')?s[0].slice(0,-1):s[0]+' ').join(''):''}
@@ -183,7 +187,7 @@ function status(){if($('setup').hidden)return;for(const t of tiles){const e=$('s
   e.textContent=t.dead?'Not playing':(t.live?(t.i===0?(set?'Matched':'Not matched yet'):(t.k==null?'Can\u2019t read its clock':'Following New York')):(set?'Midnight marked at '+mid(t).toFixed(1)+' s':'Midnight is a guess'))+(t.err!=null&&!sim?`, off by ${Math.abs(t.err).toFixed(1)} s`:'')}}
 function nudge(t,d){if(t.live){if(t.k==null&&t.i===0){save.manualD=D=Math.max(0,D+d)}else{cal(t).bias=bias(t)-d;if(t.i===0){save.nyLag=Math.max(0,D-d);setDelay()}}}else cal(t).mid=Math.max(0,mid(t)-d);store()}
 const early=t=>nudge(t,.25),late=t=>nudge(t,-.25);
-function openSetup(){const s=$('setup');s.innerHTML='<div class="top"><h2>Set up timing</h2><button id="sx">Done</button></div><div class="cols">'+tiles.map(t=>`<div style="display:grid;gap:7px;align-content:start"><h2>${t.name}</h2><p class="st" id="st${t.i}"></p>`+
+function openSetup(){view('split');const s=$('setup');s.innerHTML='<div class="top"><h2>Set up timing</h2><button id="sx">Done</button></div><div class="cols">'+tiles.map(t=>`<div style="display:grid;gap:7px;align-content:start"><h2>${t.name}</h2><p class="st" id="st${t.i}"></p>`+
   (t.i===0?'<button id="ny" style="background:var(--sun)">Match New York</button><p>Tap the instant Times Square\u2019s hourly countdown hits zero, or a clock on screen flips to a new minute.</p>':!t.live?`<button data-find="${t.i}" style="background:var(--sun)">Mark midnight</button>`:'')+
   `<div class="row"><button class="q" data-e="${t.i}">Runs early</button><button class="q" data-l="${t.i}">Runs late</button></div><input id="in${t.i}" placeholder="Swap: paste a YouTube link" aria-label="Swap ${t.name} video"></div>`).join('')+'</div>';
  s.hidden=false;$('sx').onclick=()=>s.hidden=true;$('ny').onclick=matchNY;
@@ -205,11 +209,18 @@ function findStep(){const k=$('k');if(!k)return;const d=Math.ceil(mid(find.t)-(p
 function endFind(){const t=find.t;find=null;$('find').hidden=true;t.y.pauseVideo();t.cool=P()+1;t.vol=-1}
 
 /* ---------- buttons, clock check, start ---------- */
-function setSnd(i){snd=i;document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.snd==i))}
-document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.dataset.snd));setSnd(0);
+const view=v=>document.body.dataset.view=v;
+function setBig(i){big=save.big=i;pick=null;store();let row=1;for(const t of tiles){const m=t.i===i;t.el.classList.toggle('main',m);t.el.style.gridRow=m?'':row++}}
+function markSnd(){document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.snd==snd))}
+function setSnd(i){pick=i;if(!running){snd=i;markSnd()}}
+document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.dataset.snd));setBig(big);snd=big;markSnd();view('split');
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 $('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='f')full();if('1234'.includes(e.key))setSnd(e.key-1)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyF')return full();
+ const n=e.code.match(/^(?:Digit|Numpad)([1-4])$/)?.[1];if(!n||!running||find)return;e.preventDefault();$('setup').hidden=true;
+ if(n==='4')setBig((big+1)%4);else view({1:'clock',2:'split',3:'solo'}[n])});
+// a click inside a video sends the keyboard to YouTube, so take it back a moment later
+setInterval(()=>{const a=document.activeElement;if(a?.tagName==='IFRAME'){a.blur();window.focus()}},800);
 const wake=()=>{document.body.classList.remove('idle');clearTimeout(quit);quit=setTimeout(()=>document.body.classList.add('idle'),3500)};
 for(const e of['mousemove','pointerdown','keydown'])addEventListener(e,wake);
 let lock;const hold=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});document.addEventListener('visibilitychange',()=>running&&!document.hidden&&hold());
