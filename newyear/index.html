@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>New Year split screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c3122b;--deep:#8f0a1e;--sun:#ffd43b;--ink:#fff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:600 17px/1.35 "Barlow Semi Condensed",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:6px;background:#fff;color:#1c0408;padding:0 14px;min-height:44px;font-weight:700}
+button.q{background:#0003;color:#fff}button.q[aria-pressed=true]{background:var(--sun);color:#1c0408}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#grid{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));height:100vh;height:100dvh;gap:3px}
+.tile{position:relative;background:#0b0b0d;overflow:hidden}
+.tile iframe,.tile .p{position:absolute;inset:0;width:100%;height:100%;border:0}
+#t0{grid-area:1/1/3/3}#t1{grid-area:1/3}#t2{grid-area:2/3}#t3{grid-area:3/3}
+.tag{position:absolute;left:10px;top:10px;background:var(--red);padding:3px 10px;border-radius:4px;font-size:clamp(14px,1.15vw,24px);font-weight:700;pointer-events:none;transition:opacity .6s}
+.live .tag{opacity:1}.run.idle .tag{opacity:0}
+.cover{position:absolute;inset:0;background:#26060d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:.1em}
+.cover b{font:900 clamp(30px,4.2vw,90px)/1 "Big Shoulders Display",sans-serif}.cover span{font-size:clamp(14px,1.35vw,28px);max-width:30ch}
+[hidden]{display:none!important}
+#panel{grid-area:3/1/4/3;background:var(--red);position:relative;overflow:hidden;container-type:size;display:grid;place-items:center}
+#clock{text-align:center}
+#clock .n{font:900 62cqh/.86 "Big Shoulders Display",sans-serif;display:flex;justify-content:center}
+#clock .n i{font-style:normal;width:.5em;text-align:center}#clock .n i.c{width:.24em}
+#clock p{margin:3cqh 0 0;font-size:max(14px,7.4cqh)}
+#big{font:900 104cqh/.8 "Big Shoulders Display",sans-serif}
+#song{width:100%;padding:0 4cqw;text-align:center}
+#song .now{font-weight:700;font-size:min(23cqh,7cqw);line-height:1.1}#song .next{font-size:min(13cqh,4cqw);opacity:.72;margin-top:5cqh;min-height:1.3em}
+#song .s{transition:color .12s}#song .on{color:var(--sun)}
+#bar{position:fixed;left:12px;bottom:12px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;align-items:center;transition:opacity .5s;max-width:64vw}
+#bar span{margin-right:2px;font-size:15px}.run.idle #bar{opacity:0;pointer-events:none}.run.idle{cursor:none}
+#setup{position:absolute;inset:0;background:var(--deep);z-index:6;overflow:auto;padding:14px 16px;align-content:start;display:grid;gap:10px}
+#setup .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#setup h2{margin:0;font-size:20px}#setup p{margin:0;font-size:15px;font-weight:500}
+#setup .row{display:flex;gap:6px;flex-wrap:wrap}#setup .row button{min-height:40px;padding:0 10px;font-size:15px}
+#setup .top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#setup input{width:100%;min-height:40px;border:1px solid #fff6;background:#0003;border-radius:6px;padding:0 8px;font-size:15px}
+.st{font-weight:700!important;color:var(--sun)}
+#find{position:absolute;inset:0;background:var(--deep);z-index:7;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:12px}
+#find .k{font:900 48cqh/.85 "Big Shoulders Display",sans-serif}#find .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#find p{margin:0;max-width:60ch}#tap{min-height:64px;font-size:24px;padding:0 30px;background:var(--sun)}
+#start{position:fixed;inset:0;z-index:20;background:var(--red);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5vw;padding:5vh 6vw;overflow:auto}
+#start h1{font:900 clamp(64px,15vw,300px)/.78 "Big Shoulders Display",sans-serif;margin:0}
+#start ol{padding-left:1.2em;margin:0 0 24px;font-size:clamp(17px,1.5vw,26px);display:grid;gap:.6em}
+#go{font-size:clamp(20px,2vw,32px);min-height:72px;padding:0 36px;background:var(--sun)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+#note{position:absolute;right:12px;top:10px;font-size:15px;background:#0004;padding:3px 10px;border-radius:4px}
+@media(max-width:800px){html,body{overflow:auto}#grid{display:block;height:auto}.tile{aspect-ratio:16/9}#panel{height:240px}#bar{position:static;max-width:none;padding:10px;opacity:1!important;pointer-events:auto!important}#setup .cols{grid-template-columns:1fr 1fr}#start{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#fx{display:none}}
+</style></head><body>
+<div id="grid">
+ <div class="tile" id="t0"></div><div class="tile" id="t1"></div><div class="tile" id="t2"></div><div class="tile" id="t3"></div>
+ <section id="panel" aria-label="Countdown and lyrics">
+  <div id="clock"><div class="n" id="digits"></div><p id="sub">until midnight, Eastern Time</p></div>
+  <div id="big" hidden></div>
+  <div id="song" hidden><div class="now"></div><div class="next"></div></div>
+  <div id="note" hidden></div>
+  <div id="setup" hidden></div>
+  <div id="find" hidden></div>
+ </section>
+</div>
+<div id="bar"><span>Sound</span><button class="q" data-snd="0">New York</button><button class="q" data-snd="1">London</button><button class="q" data-snd="2">Sydney</button><button class="q" data-snd="3">Disney</button>
+<button id="bSetup">Set up timing</button><button id="bReh">Rehearse midnight</button><button id="bFull">Full screen</button></div>
+<canvas id="fx"></canvas>
+<div id="start"><h1>Three<br>two<br>one</h1><div><ol><li>Press start, then Full screen.</li><li>Open <b>Set up timing</b> and mark midnight for London and Sydney. It takes about a minute.</li><li>When Times Square counts down the next hour, tap <b>Match New York</b> at zero.</li><li>Leave it running. Auld Lang Syne starts by itself at midnight.</li></ol><button id="go">Start</button></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const LYR={"dur":110.73,"lines":[[["Should",5.25,6.0],["auld",6.0,7.125],["ac-",7.125,7.5],["quain-",7.5,8.25],["tance",8.25,9.0],["be",9.0,10.125],["for-",10.125,10.5],["got",10.5,11.25]],[["and",11.25,12.0],["nev-",12.0,13.125],["er",13.125,13.5],["brought",13.5,14.25],["to",14.25,15.0],["mind",15.0,17.25]],[["Should",17.25,18.0],["auld",18.0,19.125],["ac-",19.125,19.5],["quain-",19.5,20.25],["tance",20.25,21.0],["be",21.0,22.125],["for-",22.125,22.5],["got",22.5,23.25]],[["and",23.25,24.0],["days",24.0,25.125],["of",25.125,25.5],["auld",25.5,26.25],["lang",26.25,27.0],["syne",27.0,29.25]],[["For",29.25,30.0],["auld",30.0,31.5],["lang",31.5,33.0],["syne,",33.0,34.125],["my",34.125,34.5],["dear,",34.5,35.25]],[["for",35.25,36.0],["auld",36.0,37.5],["lang",37.5,39.0],["syne",39.0,41.25]],[["We'll",41.25,42.0],["take",42.0,43.125],["a",43.125,43.5],["cup",43.5,44.25],["of",44.25,45.0],["kind-",45.0,46.125],["ness",46.125,46.5],["yet,",46.5,47.25]],[["for",47.25,48.0],["auld",48.0,49.5],["lang",49.5,51.0],["syne",51.0,53.25]],[["And",53.25,54.0],["there's",54.0,55.125],["a",55.125,55.5],["hand,",55.5,56.25],["my",56.25,57.0],["trust-",57.0,58.125],["y",58.125,58.5],["friend,",58.5,59.25]],[["and",59.25,60.0],["give",60.0,61.125],["a",61.125,61.5],["hand",61.5,62.25],["of",62.25,63.0],["thine",63.0,65.25]],[["We'll",65.25,66.0],["take",66.0,67.125],["a",67.125,67.5],["right",67.5,68.25],["good-",68.25,69.0],["will-",69.0,70.125],["ie",70.125,70.5],["waught",70.5,71.25]],[["for",71.25,72.0],["auld",72.0,73.5],["lang",73.5,75.0],["syne",75.0,77.25]],[["For",77.25,78.0],["auld",78.0,79.5],["lang",79.5,81.0],["syne,",81.0,82.125],["my",82.125,82.5],["dear,",82.5,83.25]],[["for",83.25,84.0],["auld",84.0,85.5],["lang",85.5,87.0],["syne",87.0,89.25]],[["We'll",89.25,90.0],["take",90.0,91.125],["a",91.125,91.5],["cup",91.5,92.25],["of",92.25,93.0],["kind-",93.0,94.125],["ness",94.125,94.5],["yet,",94.5,95.25]],[["for",95.25,96.034],["auld",96.034,97.804],["lang",97.804,99.844],["syne",99.844,103.41]]]};
+const T=Number(new URLSearchParams(location.search).get('t0'))||Date.UTC(2027,0,1,5)/1000; // midnight Eastern
+const SONG_AT=1, $=i=>document.getElementById(i), P=()=>performance.now()/1000;
+const DEF=[
+ {name:'New York',ids:['ndBNcbSdlQk','1pfJJ2zwwmg','hLJcoWuwiXo'],bias:3},
+ {name:'London',ids:['M-HzzLqE8O0','xTdk07zjml4','0J8WzpWNKJM'],mid:57,tz:'Europe/London'},
+ {name:'Sydney',ids:['AqN4OWOlQkA','Nr4p_tq62N0','cx3ylUELNRg'],mid:12,tz:'Australia/Sydney'},
+ {name:'Disney World',ids:['DcomP7PWUi0'],bias:2}];
+let save={};try{save=JSON.parse(localStorage.getItem('nye27')||'{}')}catch{}
+save.cal??={};save.swap??={};
+const store=()=>{try{localStorage.setItem('nye27',JSON.stringify(save))}catch{}};
+let clockFix=0,D=save.manualD??20,sim=null,snd=0,running=false,find=null,ctx,buf,song=null,quit;
+const real=()=>Date.now()/1000+clockFix;
+const pageNow=()=>sim?sim.base+P()-sim.t0:real()-D;
+
+/* ---------- tiles ---------- */
+const tiles=DEF.map((d,i)=>{const el=$('t'+i),t={i,el,...d,k:null,rate:1,cool:0,try:0,vol:-1,edge:null,since:null};
+ if(save.swap[i])t.ids=[save.swap[i],...d.ids];
+ el.innerHTML='<div class="p"></div><div class="cover" hidden><b></b><span></span></div><div class="tag"></div>';
+ t.cover=el.querySelector('.cover');t.tag=el.querySelector('.tag');return t});
+const cal=t=>save.cal[t.id]??={};
+const mid=t=>cal(t).mid??(t.id===save.swap[t.i]?0:t.mid??0);
+const bias=t=>cal(t).bias??t.bias??2;
+function load(t){t.id=t.ids[t.try];t.k=null;t.ks=[];t.edge=null;t.primed=0;t.playedAt=0;t.dead=false;t.vol=-1;t.rate=1;t.live=!t.tz;
+ t.y?.destroy?.();const old=t.el.querySelector('.p,iframe');const d=document.createElement('div');d.className='p';old?old.replaceWith(d):t.el.prepend(d);
+ t.y=new YT.Player(d,{videoId:t.id,width:'100%',height:'100%',playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0,origin:location.origin},
+  events:{onReady:()=>{t.ready=1;t.y.mute();t.y.playVideo()},onStateChange:e=>t.state=e.data,
+   onError:()=>{if(t.try<t.ids.length-1){t.try++;load(t)}else{t.dead=true;cover(t,t.name,'This video won\u2019t play here. Paste another one in Set up timing.')}}}});
+ label(t)}
+function label(t){t.tag.textContent=t.name+(t.live?' live':' replay')}
+function cover(t,a,b){t.cover.hidden=!a;if(a){t.cover.children[0].textContent=a;t.cover.children[1].textContent=b}}
+function pos(t){const f=t.y?.playerInfo;if(!f||f.currentTime==null)return null;
+ const u=f.currentTimeLastUpdated_;return f.currentTime+(t.state===1&&u?Math.min(5,Math.max(0,Date.now()/1000-u))*t.rate:0)}
+function wall(t){ // wall-clock time stamped into the live frame on screen
+ const f=t.y?.playerInfo;if(!f)return null;const w=[f.mediaReferenceTime,f.progressState?.ingestionTime].find(x=>x>1.6e9);
+ const c=f.currentTime;if(w&&c!=null&&t.lastC!==c){t.lastC=c;t.ks.push(w-c);if(t.ks.length>9)t.ks.shift();t.k=[...t.ks].sort((a,b)=>a-b)[t.ks.length>>1]}
+ const p=pos(t);return t.k==null||p==null?null:p+t.k}
+function rate(t,r){if(t.rate!==r){t.rate=r;t.y.setPlaybackRate(r)}}
+function chase(t,err,seek){ // err>0: video is behind where it should be
+ if(t.state===3||P()<t.cool)return;const a=Math.abs(err),dead=t.i===snd&&t.live?.35:.12;
+ if(a>(t.live?2.5:1.2)){rate(t,1);t.cool=P()+4;t.y.seekTo(seek,true)}
+ else if(a>dead||t.rate!==1&&a>.05&&(err>0)===(t.rate>1))rate(t,err>0?1.25:.75);else rate(t,1)}
+function setDelay(){const e=tiles.filter(t=>t.live&&t.edge!=null).map(t=>t.edge+bias(t));if(!e.length)return;
+ const need=Math.max(...e)+1.5;D=Math.max(need,save.nyLag??0);if(D>need+20)D=need}
+function stepLive(t){if(t.state!==1){t.since=null;return}t.since??=P();const w=wall(t);if(w==null)return;const raw=real()-w;
+ if(t.edge==null){if(P()-t.since>6){t.edge=raw;setDelay()}return}
+ t.err=(pageLive()+bias(t))-w;
+ if(sim)return rate(t,1);
+ chase(t,t.err,pos(t)+t.err);
+ // can't get that close to live any more: everyone waits a little longer
+ if(t.err>1.5){t.stuck??=P();if(P()-t.stuck>20&&pageNow()<T-90){t.edge=raw;t.stuck=null;setDelay()}}else t.stuck=null}
+const pageLive=()=>real()-D;
+function stepReplay(t){const p=pos(t),dur=t.y.playerInfo?.duration||0;if(p==null)return;
+ if(find?.t===t)return;
+ const want=mid(t)+pageNow()-T;t.err=null;
+ if(t.primed<2){ // play a moment first, so any ad is out of the way early
+  cover(t);if(t.state===1&&p>.3){t.playedAt||=P();if(P()-t.playedAt>1.2){t.primed=2;t.y.pauseVideo();t.y.seekTo(Math.max(0,Math.min(want,dur-1)),true);t.cool=P()+1}}return}
+ if(want<-175&&want>-180&&!t.again){t.again=1;t.primed=0;t.playedAt=0;t.y.playVideo();return}
+ if(want<-.2){if(t.state===1)t.y.pauseVideo();if(p>.4&&P()>t.cool){t.cool=P()+2;t.y.seekTo(0,true);t.y.pauseVideo()}
+  const s=real()+(sim?0:0),at=T-mid(t);cover(t,t.name,'Replay joins at '+new Date(at*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',second:'2-digit'}));return}
+ if(dur&&want>dur-1.5){if(t.state===1)t.y.pauseVideo();cover(t,'Happy New Year','from '+t.name);return}
+ cover(t);if(t.state!==1&&t.state!==3){if(P()>t.cool){t.cool=P()+.8;if(Math.abs(want-p)>1.2)t.y.seekTo(Math.max(0,want+.3),true);t.y.playVideo()}return}
+ t.err=want-p;chase(t,t.err,want+.35)}
+
+/* ---------- sound ---------- */
+function sound(){let v=100;const n=pageNow()-T;
+ if(n>=0&&n<LYR.dur+6)v=n<4?100-92*n/4:n<LYR.dur+1?8:8+92*(n-LYR.dur-1)/5;
+ v=Math.round(v);const s=find?find.t.i:snd;if(find)v=100;
+ for(const t of tiles){if(!t.ready||t.dead)continue;const x=t.i===s?v:-2;if(x!==t.vol){t.vol=x;if(x<0)t.y.mute();else{t.y.unMute();t.y.setVolume(x)}}}}
+function stepSong(){const n=pageNow()-T-SONG_AT;if(!buf||find)return;
+ if(!song&&n>-1.5&&n<LYR.dur-3){const g=ctx.createBufferSource();g.buffer=buf;g.connect(ctx.destination);const at=ctx.currentTime+Math.max(0,-n);g.start(at,Math.max(0,n));song={g,zero:at-Math.max(0,n)}}}
+const songT=()=>song?ctx.currentTime-song.zero-(ctx.outputLatency||0):-1;
+function stopSong(){try{song?.g.stop()}catch{}song=null}
+
+/* ---------- the red panel ---------- */
+let shown='',line=-1;
+function show(id){for(const x of['clock','big','song'])$(x).hidden=x!==id}
+function digits(s){if(s===shown)return;shown=s;$('digits').innerHTML=[...s].map(c=>`<i class="${c===':'?'c':''}">${c}</i>`).join('')}
+const syl=l=>l.map((s,i)=>`<span class="s" data-a="${s[1]}">${s[0].replace(/-$/,'')}</span>${s[0].endsWith('-')&&s[0].length>1?'':' '}`).join('');
+function panel(){const n=pageNow()-T,left=Math.ceil(-n);
+ $('note').hidden=!sim;if(sim)$('note').textContent='Rehearsal';
+ if(left>10){show('clock');const h=left/3600|0,m=(left/60|0)%60,s=left%60,z=x=>String(x).padStart(2,'0');digits((h?h+':':'')+(h?z(m):m)+':'+z(s));
+  $('sub').textContent=`until midnight, Eastern Time. This screen runs ${Math.round(D)} seconds behind your phone.`;return}
+ if(left>0){show('big');$('big').textContent=left;return}
+ const st=songT(),L=LYR.lines;let i=L.findIndex(l=>st<l.at(-1)[2]+.15);
+ if(song&&st>L[0][0][1]-1.6&&i>=0){show('song');const b=$('song');if(i!==line){line=i;b.children[0].innerHTML=syl(L[i]);b.children[1].textContent=L[i+1]?L[i+1].map(s=>s[0].endsWith('-')?s[0].slice(0,-1):s[0]+' ').join(''):''}
+  for(const e of b.querySelectorAll('.s'))e.classList.toggle('on',st>=+e.dataset.a-.05);return}
+ show('big');$('big').textContent='2027'}
+
+/* ---------- confetti ---------- */
+let bits=null;const fx=$('fx'),g2=fx.getContext('2d');
+function confetti(){const n=pageNow()-T;if(n<0||n>16){if(bits){bits=null;g2.clearRect(0,0,fx.width,fx.height)}return}
+ if(!bits){fx.width=innerWidth;fx.height=innerHeight;const c=['#ffd43b','#fff','#ff5d73','#2fb7ff','#ff8a1f','#7be05a'];bits=Array.from({length:260},()=>({x:Math.random()*fx.width,y:-Math.random()*fx.height*1.6,v:120+Math.random()*170,w:6+Math.random()*9,a:Math.random()*6,s:Math.random()*5-2.5,c:c[Math.random()*c.length|0]}));bits.t=P()}
+ const d=Math.min(.05,P()-bits.t);bits.t=P();g2.clearRect(0,0,fx.width,fx.height);
+ for(const b of bits){b.y+=b.v*d;b.a+=b.s*d;if(b.y>fx.height+20&&n<9)b.y=-20;g2.save();g2.translate(b.x+Math.sin(b.a*1.3)*22,b.y);g2.rotate(b.a);g2.scale(1,Math.cos(b.a*2));g2.fillStyle=b.c;g2.fillRect(-b.w/2,-b.w/3,b.w,b.w*.66);g2.restore()}}
+
+/* ---------- main loop ---------- */
+function tick(){for(const t of tiles){if(!t.ready||t.dead||!t.y.playerInfo)continue;
+  const vd=t.y.playerInfo.videoData;if(vd&&t.state===1&&vd.isLive!==undefined&&t.live!==!!vd.isLive&&t.id===save.swap[t.i]){t.live=!!vd.isLive;label(t)}
+  t.live?stepLive(t):stepReplay(t)}
+ sound();stepSong();if(sim&&pageNow()>T+LYR.dur+8)endSim();status()}
+function frame(){panel();confetti();if(find)findStep();requestAnimationFrame(frame)}
+setInterval(()=>running&&tick(),150);
+
+/* ---------- rehearsal ---------- */
+function rehearse(){stopSong();line=-1;sim={t0:P(),base:T-20};for(const t of tiles)t.cool=0;$('bReh').textContent='Stop rehearsal';$('setup').hidden=true}
+function endSim(){sim=null;stopSong();line=-1;for(const t of tiles)t.cool=0;$('bReh').textContent='Rehearse midnight'}
+
+/* ---------- timing setup ---------- */
+function status(){if($('setup').hidden)return;for(const t of tiles){const e=$('st'+t.i);if(!e)continue;const set=t.live?cal(t).bias!=null||t.i===0&&save.manualD!=null:cal(t).mid!=null;
+  e.textContent=t.dead?'Not playing':(t.live?(t.i===0?(set?'Matched':'Not matched yet'):(t.k==null?'Can\u2019t read its clock':'Following New York')):(set?'Midnight marked at '+mid(t).toFixed(1)+' s':'Midnight is a guess'))+(t.err!=null&&!sim?`, off by ${Math.abs(t.err).toFixed(1)} s`:'')}}
+function nudge(t,d){if(t.live){if(t.k==null&&t.i===0){save.manualD=D=Math.max(0,D+d)}else{cal(t).bias=bias(t)-d;if(t.i===0){save.nyLag=Math.max(0,D-d);setDelay()}}}else cal(t).mid=Math.max(0,mid(t)-d);store()}
+const early=t=>nudge(t,.25),late=t=>nudge(t,-.25);
+function openSetup(){const s=$('setup');s.innerHTML='<div class="top"><h2>Set up timing</h2><button id="sx">Done</button></div><div class="cols">'+tiles.map(t=>`<div style="display:grid;gap:7px;align-content:start"><h2>${t.name}</h2><p class="st" id="st${t.i}"></p>`+
+  (t.i===0?'<button id="ny" style="background:var(--sun)">Match New York</button><p>Tap the instant Times Square\u2019s hourly countdown hits zero, or a clock on screen flips to a new minute.</p>':!t.live?`<button data-find="${t.i}" style="background:var(--sun)">Mark midnight</button>`:'')+
+  `<div class="row"><button class="q" data-e="${t.i}">Runs early</button><button class="q" data-l="${t.i}">Runs late</button></div><input id="in${t.i}" placeholder="Swap: paste a YouTube link" aria-label="Swap ${t.name} video"></div>`).join('')+'</div>';
+ s.hidden=false;$('sx').onclick=()=>s.hidden=true;$('ny').onclick=matchNY;
+ s.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>startFind(tiles[b.dataset.find]));
+ s.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>early(tiles[b.dataset.e]));s.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>late(tiles[b.dataset.l]));
+ tiles.forEach(t=>$('in'+t.i).onchange=e=>{const v=e.target.value.trim(),m=v.match(/(?:v=|youtu\.be\/|live\/|embed\/|shorts\/)([\w-]{11})/)||v.match(/^([\w-]{11})$/);if(!m){e.target.value='';e.target.placeholder='That isn\u2019t a YouTube link';return}
+  save.swap[t.i]=m[1];store();t.ids=[m[1],...DEF[t.i].ids];t.try=0;load(t);e.target.value=''});status()}
+function matchNY(){const t=tiles[0],r=real(),w=wall(t),lag=w!=null?r-w+bias(t):D,H=Math.round((r-lag)/60)*60,L=r-H;
+ if(w!=null){cal(t).bias=w-H;save.nyLag=L;delete save.manualD;setDelay()}else{save.manualD=D=L}store();$('ny').textContent=`Matched, ${L.toFixed(1)} s behind`}
+function startFind(t){if(sim)endSim();find={t,mode:'tap'};t.primed=2;cover(t);rate(t,1);$('find').hidden=false;drawFind();replayFind(mid(t)?Math.max(0,mid(t)-25):0)}
+function replayFind(p){const t=find.t;t.y.seekTo(p,true);t.y.playVideo();cover(t)}
+function drawFind(){const f=$('find'),t=find.t;f.innerHTML=find.mode==='tap'?`<button id="tap">That\u2019s midnight</button><p>Watch ${t.name}. Tap the instant it hits zero or the first chime sounds.</p><div class="row"><button class="q" id="fs">From the start</button><button class="q" id="fb">Back 10 s</button><button class="q" id="ff">Ahead 10 s</button><button class="q" id="fx0">Cancel</button></div>`:
+  `<div class="k" id="k"></div><p>Does zero here match ${t.name}?</p><div class="row"><button id="ok">Yes, save it</button><button class="q" id="e1">${t.name} was early</button><button class="q" id="l1">${t.name} was late</button><button class="q" id="ag">Play again</button><button class="q" id="rt">Tap again</button></div>`;
+ const on=(i,h)=>{const e=$(i);if(e)e.onclick=h},chk=()=>replayFind(Math.max(0,mid(t)-5)),mv=d=>{cal(t).mid=Math.max(0,mid(t)+d);store();chk()};
+ on('tap',()=>{cal(t).mid=Math.max(0,(pos(t)||0)-.1);store();find.mode='check';drawFind();chk()});
+ on('fs',()=>replayFind(0));on('fb',()=>replayFind(Math.max(0,pos(t)-10)));on('ff',()=>replayFind(pos(t)+10));
+ on('fx0',endFind);on('ok',endFind);on('e1',()=>mv(-.2));on('l1',()=>mv(.2));on('ag',chk);on('rt',()=>{find.mode='tap';drawFind();replayFind(Math.max(0,mid(t)-15))})}
+function findStep(){const k=$('k');if(!k)return;const d=Math.ceil(mid(find.t)-(pos(find.t)??0));k.textContent=d>0?Math.min(d,99):'0'}
+function endFind(){const t=find.t;find=null;$('find').hidden=true;t.y.pauseVideo();t.cool=P()+1;t.vol=-1}
+
+/* ---------- buttons, clock check, start ---------- */
+function setSnd(i){snd=i;document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.snd==i))}
+document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.dataset.snd));setSnd(0);
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+$('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='f')full();if('1234'.includes(e.key))setSnd(e.key-1)});
+const wake=()=>{document.body.classList.remove('idle');clearTimeout(quit);quit=setTimeout(()=>document.body.classList.add('idle'),3500)};
+for(const e of['mousemove','pointerdown','keydown'])addEventListener(e,wake);
+let lock;const hold=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});document.addEventListener('visibilitychange',()=>running&&!document.hidden&&hold());
+async function checkClock(){let a=[-1e9,1e9],b=[-1e9,1e9];for(let i=0;i<6;i++){try{const s=Date.now()/1000,r=await fetch('page-check.txt?'+Math.random(),{cache:'no-store'}),e=Date.now()/1000,d=Date.parse(r.headers.get('date'))/1000,g=+(r.headers.get('age')||0);
+   a=[Math.max(a[0],d-e),Math.min(a[1],d+1-s)];b=[Math.max(b[0],d+g-e),Math.min(b[1],d+g+1-s)]}catch{return}await new Promise(r=>setTimeout(r,170))}
+ const m=x=>x[0]>1.5?x[0]:x[1]<-1.5?x[1]:0,x=m(a),y=m(b);if(x&&y)clockFix=Math.abs(x)<Math.abs(y)?x:y}
+checkClock();
+fetch('auld-lang-syne.mp3').then(r=>r.arrayBuffer()).then(b=>window.__mp3=b);
+$('go').onclick=async()=>{$('start').hidden=true;document.body.classList.add('run');running=true;wake();hold();
+ ctx=new(window.AudioContext||webkitAudioContext)();ctx.resume();
+ const dec=async()=>{while(!window.__mp3)await new Promise(r=>setTimeout(r,200));buf=await ctx.decodeAudioData(window.__mp3)};dec();
+ const go=()=>tiles.forEach(load);window.YT?.Player?go():window.onYouTubeIframeAPIReady=go;requestAnimationFrame(frame)};
+</script></body></html>
