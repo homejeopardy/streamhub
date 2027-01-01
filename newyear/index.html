@@ -222,7 +222,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat|
 // a click inside a video sends the keyboard to YouTube, so take it back a moment later
 setInterval(()=>{const a=document.activeElement;if(a?.tagName==='IFRAME'){a.blur();window.focus()}},800);
 const wake=()=>{document.body.classList.remove('idle');clearTimeout(quit);quit=setTimeout(()=>document.body.classList.add('idle'),3500)};
-for(const e of['mousemove','pointerdown','keydown'])addEventListener(e,wake);
+for(const e of['mousemove','pointerdown'])addEventListener(e,wake);
 let lock;const hold=()=>navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});document.addEventListener('visibilitychange',()=>running&&!document.hidden&&hold());
 async function checkClock(){let a=[-1e9,1e9],b=[-1e9,1e9];for(let i=0;i<6;i++){try{const s=Date.now()/1000,r=await fetch('page-check.txt?'+Math.random(),{cache:'no-store'}),e=Date.now()/1000,d=Date.parse(r.headers.get('date'))/1000,g=+(r.headers.get('age')||0);
    a=[Math.max(a[0],d-e),Math.min(a[1],d+1-s)];b=[Math.max(b[0],d+g-e),Math.min(b[1],d+g+1-s)]}catch{return}await new Promise(r=>setTimeout(r,170))}
