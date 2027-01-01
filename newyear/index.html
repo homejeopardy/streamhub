@@ -22,7 +22,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .cover{position:absolute;inset:0;background:#26060d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;gap:.1em}
 .cover b{font:900 clamp(30px,4.2vw,90px)/1 "Big Shoulders Display",sans-serif}.cover span{font-size:clamp(14px,1.35vw,28px);max-width:30ch}
 [hidden]{display:none!important}
-/* views: split (default), quad (2x2, countdown boxed on top), solo (the chosen stream fills the screen), clock */
+/* views: split (default), quad (2x2, countdown boxed on top), duo (New York and Disney under the countdown), solo (the chosen stream fills the screen), clock */
+body[data-view="duo"] #grid{grid-template:minmax(0,1fr) auto/repeat(2,minmax(0,1fr))}
+body[data-view="duo"] #panel{grid-area:1/1/2/3;z-index:1}
+body[data-view="duo"] #t1{grid-area:1/1!important;z-index:0}body[data-view="duo"] #t2{grid-area:1/2!important;z-index:0} /* London and Sydney keep time behind the countdown */
+body[data-view="duo"] #t0{grid-area:2/1!important;aspect-ratio:16/9}body[data-view="duo"] #t3{grid-area:2/2!important;aspect-ratio:16/9}
 body[data-view="solo"] .tile:is(.main,.prev),body[data-view="clock"] #panel{position:fixed!important;inset:0;height:auto;aspect-ratio:auto;z-index:4}
 body[data-view="solo"] .tile.prev{z-index:3}
 body[data-view="solo"] .tile{transition:bottom .7s ease}
@@ -176,18 +180,18 @@ const PLAYLIST='spotify:playlist:37i9dQZF1DX1YMPNuWL6BX'; // Spotify's New Year'
 let sp=null,music=false,spWant=false,spStarted=false,spApi=null,spOk=false,spBorn=performance.now(),spTry=0,spPlayed=0;
 window.onSpotifyIframeApiReady=api=>{spApi=api;bootSpotify()};
 // Spotify's own player sometimes answers with an error page, so a player that never reports ready is thrown away and built again.
-function bootSpotify(){try{sp?.destroy()}catch{}sp=null;spOk=false;spStarted=false;music=false;spPlayed=0;spBorn=performance.now();spTry++;panel();
+function bootSpotify(){try{sp?.destroy()}catch{}sp=null;spOk=false;spStarted=false;music=false;spPlayed=0;spBorn=performance.now();spTry++;spBox();
  if(!spApi){document.querySelectorAll('script[data-sp]').forEach(x=>x.remove());const k=document.createElement('script');k.src='https://open.spotify.com/embed/iframe-api/v1';k.async=true;k.dataset.sp=1;document.head.append(k);return}
  const d=document.createElement('div');$('sp').replaceChildren(d);
- spApi.createController(d,{uri:PLAYLIST,width:'100%',height:80},c=>{sp=c;const ok=()=>{if(c!==sp||spOk)return;spOk=true;panel();if(spWant)playSpotify()};
+ spApi.createController(d,{uri:PLAYLIST,width:'100%',height:80},c=>{sp=c;const ok=()=>{if(c!==sp||spOk)return;spOk=true;spBox();if(spWant)playSpotify()};
   c.addListener('ready',ok);
   c.addListener('playback_update',e=>{if(c!==sp)return;ok();const d=e.data||{};music=!d.isPaused&&!d.isBuffering||music&&!d.isPaused;if(music&&!spWant)c.pause()})})}
-function panel(){document.body.classList.toggle('sp',spOk&&(spWant||spStarted))}
-function playSpotify(){wake();spStarted?sp.resume():sp.play();spStarted=true;spPlayed=performance.now();panel();say('Sound: Spotify')}
+function spBox(){document.body.classList.toggle('sp',spOk&&(spWant||spStarted))}
+function playSpotify(){wake();spStarted?sp.resume():sp.play();spStarted=true;spPlayed=performance.now();spBox();say('Sound: Spotify')}
 function spotify(on){spWant=on;$('bSpot').setAttribute('aria-pressed',on);
  if(on){if(spOk)playSpotify();else{say('Spotify is loading. It will start by itself.');if(performance.now()-spBorn>4000)bootSpotify()}}
  else{if(spOk)sp.pause();music=false;say('Spotify off')}
- panel();markSnd()}
+ spBox();markSnd()}
 function stepSpotify(){const n=pageNow()-T,busy=n>-60&&n<LYR.dur+8;if(spWant&&busy)spotify(false);
  if(!spOk&&!busy&&spBorn&&performance.now()-spBorn>(spWant?9000:20000)){bootSpotify();if(spWant&&spTry%3==0)say('Spotify still isn\u2019t answering. Trying again.')}}
 
@@ -270,7 +274,7 @@ function go(v,b,isAuto){const cur=document.body.dataset.view;if(goal[0]===v&&goa
   now.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.3,0,.2,1)'}).finished.then(()=>old.classList.remove('prev')).catch(()=>{});return}
  const els=[...tiles.map(t=>t.el),$('panel')],box=()=>els.map(e=>e.getBoundingClientRect()),A=box(),oldMain=tiles[big].el;
  document.querySelectorAll('.prev').forEach(e=>e.classList.remove('prev'));setBig(b,isAuto);view(v);const B=box(),newMain=tiles[b].el;
- els.forEach((e,i)=>{const a=A[i],z=B[i];e.style.zIndex=e===$('panel')?(v==='clock'||cur==='clock'?9:v==='solo'||cur==='solo'?1:8):v==='clock'||cur==='clock'?1:e===newMain?7:e===oldMain?6:2;
+ els.forEach((e,i)=>{const a=A[i],z=B[i];e.style.zIndex=(v==='duo'||cur==='duo')&&(i===1||i===2)&&!(v==='solo'&&i===b)?0:e===$('panel')?(v==='clock'||cur==='clock'?9:v==='solo'||cur==='solo'?1:8):v==='clock'||cur==='clock'?1:e===newMain?7:e===oldMain?6:2;
   if(!z.width||Math.abs(a.left-z.left)+Math.abs(a.top-z.top)+Math.abs(a.width-z.width)+Math.abs(a.height-z.height)<2)return;
   e.animate([{transformOrigin:'0 0',transform:`translate(${a.left-z.left}px,${a.top-z.top}px) scale(${a.width/z.width},${a.height/z.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:750,easing:'cubic-bezier(.35,0,.1,1)'})});
  clearTimeout(moveT);moveT=setTimeout(()=>els.forEach(e=>e.style.zIndex=''),760)}
@@ -282,13 +286,13 @@ document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.datas
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 const showAuto=()=>$('bAuto').setAttribute('aria-pressed',auto);showAuto();$('bAuto').onclick=()=>{auto=save.auto=!auto;store();showAuto();say('Switch cameras at midnight: '+(auto?'on':'off'))};
 $('bSpot').onclick=()=>spotify(!spWant);$('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
-const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot'],KeyY:['read'],KeyP:['peek']};
+const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],Digit6:['view','duo'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot'],KeyY:['read'],KeyP:['peek']};
 let peek=null; // key P: step both replays through still frames, to find midnight exactly
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(document.body.classList.contains('dbg'))say('Key received: '+e.code.replace(/Key|Digit/,''));if(e.repeat||e.metaKey)return;
  const k=KEYS[e.code];if(!k||!running||find)return;e.preventDefault();const[what,i]=k;
  if(what==='snd')return setSnd(i);if(what==='peek'){peek=peek?null:{at:{1:(k)=>45+.9*k,2:(k)=>.05+1.1*k},n:22,hold:1.5,t0:P()+.8};tiles.forEach(t=>{t.pk=null;t.cool=0});return}if(what==='read')return document.body.classList.toggle('dbg');if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
  $('setup').hidden=true;if(cue>=0)took=true;
- what==='view'?go(i,goal[1]):go(goal[0]==='split'?'split':'solo',i)});
+ what==='view'?go(i==='quad'&&goal[0]==='quad'?'duo':i,goal[1]):go(goal[0]==='split'?'split':'solo',i)});
 // a click inside a video sends the keyboard to YouTube, so take it back a moment later
 setInterval(()=>{const a=document.activeElement;if(a?.tagName==='IFRAME'){a.blur();window.focus()}},800);
 const wake=()=>{document.body.classList.remove('idle');clearTimeout(quit);quit=setTimeout(()=>document.body.classList.add('idle'),3500)};
