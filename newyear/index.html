@@ -258,7 +258,7 @@ function go(v,b,isAuto){const cur=document.body.dataset.view;if(goal[0]===v&&goa
   now.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.3,0,.2,1)'}).finished.then(()=>old.classList.remove('prev')).catch(()=>{});return}
  const els=[...tiles.map(t=>t.el),$('panel')],box=()=>els.map(e=>e.getBoundingClientRect()),A=box(),oldMain=tiles[big].el;
  document.querySelectorAll('.prev').forEach(e=>e.classList.remove('prev'));setBig(b,isAuto);view(v);const B=box(),newMain=tiles[b].el;
- els.forEach((e,i)=>{const a=A[i],z=B[i];e.style.zIndex=e===$('panel')?(v==='clock'||cur==='clock'?9:8):v==='clock'||cur==='clock'?1:e===newMain?7:e===oldMain?6:2;
+ els.forEach((e,i)=>{const a=A[i],z=B[i];e.style.zIndex=e===$('panel')?(v==='clock'||cur==='clock'?9:v==='solo'||cur==='solo'?1:8):v==='clock'||cur==='clock'?1:e===newMain?7:e===oldMain?6:2;
   if(!z.width||Math.abs(a.left-z.left)+Math.abs(a.top-z.top)+Math.abs(a.width-z.width)+Math.abs(a.height-z.height)<2)return;
   e.animate([{transformOrigin:'0 0',transform:`translate(${a.left-z.left}px,${a.top-z.top}px) scale(${a.width/z.width},${a.height/z.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:750,easing:'cubic-bezier(.35,0,.1,1)'})});
  clearTimeout(moveT);moveT=setTimeout(()=>els.forEach(e=>e.style.zIndex=''),760)}
