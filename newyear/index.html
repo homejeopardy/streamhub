@@ -98,6 +98,8 @@ const DEF=[
  {name:'Disney World',ids:['DcomP7PWUi0'],bias:2}];
 let save={};try{save=JSON.parse(localStorage.getItem('nye27')||'{}')}catch{}
 save.cal??={};save.swap??={};
+if((save.calv||0)<2){save.calv=2;delete save.nyLag;delete save.manualD;for(const i of['ndBNcbSdlQk','DcomP7PWUi0'])delete save.cal[i]}
+if(new URLSearchParams(location.search).has('setup'))document.body.classList.add('dbg');
 const store=()=>{try{localStorage.setItem('nye27',JSON.stringify(save))}catch{}};
 let clockFix=0,D=save.manualD??20,sim=null,snd=0,pick=save.pick??0,big=save.big??0,running=false,find=null,ctx,buf,song=null,quit;
 const real=()=>Date.now()/1000+clockFix;
@@ -145,6 +147,7 @@ function stepLive(t){if(t.state!==1){t.since=null;return}t.since??=P();const w=w
 const pageLive=()=>real()-D;
 function stepReplay(t){const p=pos(t),dur=t.y.playerInfo?.duration||0;if(p==null)return;
  if(find?.t===t)return;
+ if(peek&&peek.at[t.i]){const k=Math.floor((P()-peek.t0)/peek.hold);if(k>=peek.n)peek=null;else{if(k>=0&&t.pk!==k){t.pk=k;cover(t);rate(t,1);t.y.seekTo(peek.at[t.i](k),true);t.y.pauseVideo()}return}}
  const want=mid(t)+pageNow()-T;t.err=null;
  if(t.primed<2){ // play a moment first, so any ad is out of the way early
   cover(t);if(t.state===1&&p>.3){t.playedAt||=P();if(P()-t.playedAt>1.2){t.primed=2;t.y.pauseVideo();t.y.seekTo(Math.max(0,Math.min(want,dur-1)),true);t.cool=P()+1}}return}
@@ -264,10 +267,11 @@ document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.datas
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 const showAuto=()=>$('bAuto').setAttribute('aria-pressed',auto);showAuto();$('bAuto').onclick=()=>{auto=save.auto=!auto;store();showAuto();say('Switch cameras at midnight: '+(auto?'on':'off'))};
 $('bSpot').onclick=()=>spotify(!spWant);$('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
-const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot'],KeyY:['read']};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat||e.metaKey||e.ctrlKey!==e.altKey)return; // plain keys, or control+option from the deck
+const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot'],KeyY:['read'],KeyP:['peek']};
+let peek=null; // key P: step both replays through still frames, to find midnight exactly
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(document.body.classList.contains('dbg'))say('Key received: '+e.code.replace(/Key|Digit/,''));if(e.repeat||e.metaKey)return;
  const k=KEYS[e.code];if(!k||!running||find)return;e.preventDefault();const[what,i]=k;
- if(what==='snd')return setSnd(i);if(what==='read')return document.body.classList.toggle('dbg');if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
+ if(what==='snd')return setSnd(i);if(what==='peek'){peek=peek?null:{at:{1:(k)=>45+.9*k,2:(k)=>.05+1.1*k},n:22,hold:1.5,t0:P()+.8};tiles.forEach(t=>{t.pk=null;t.cool=0});return}if(what==='read')return document.body.classList.toggle('dbg');if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
  $('setup').hidden=true;if(cue>=0)took=true;
  what==='view'?go(i,goal[1]):go(goal[0]==='split'?'split':'solo',i)});
 // a click inside a video sends the keyboard to YouTube, so take it back a moment later
