@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>probe</title><meta name="referrer" content="strict-origin-when-cross-origin">
-<style>body{margin:0;background:#111;color:#eee;font:12px monospace}#g{display:flex;flex-wrap:wrap}.c{width:340px}.c iframe{width:340px;height:192px;border:0;display:block}pre{margin:0;white-space:pre-wrap;max-height:60px;overflow:hidden}</style>
-<div id=g></div><script>
-const q=new URLSearchParams(location.search),ids=(q.get('v')||'').split(','),ts=(q.get('t')||'0').split(',').map(Number),hold=q.get('hold')!=='0';
-const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);
-window.P=[];window.onYouTubeIframeAPIReady=()=>{for(const v of ids)for(const t of ts){const c=document.createElement('div');c.className='c';const d=document.createElement('div'),p=document.createElement('pre');c.append(d,p);g.append(c);let err='',st='';
-const y=new YT.Player(d,{width:340,height:192,videoId:v,playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,start:Math.floor(t)||undefined},events:{onReady:e=>{e.target.mute();if(t)e.target.seekTo(t,true);e.target.playVideo()},onError:e=>{err='ERR '+e.data},onStateChange:e=>st=e.data}});P.push(y);
-setInterval(()=>{try{const i=y.playerInfo||{};const ct=y.getCurrentTime();if(hold&&t&&ct>=t&&ct<t+5&&st===1)y.pauseVideo();p.textContent=`${v} ${err} st${st} t=${ct?.toFixed(1)}/${(y.getDuration()||0).toFixed(1)} ${i.videoData?.title||''} |${i.videoData?.author||''} live=${i.videoData?.isLive} mrt=${i.mediaReferenceTime} ing=${i.progressState?.ingestionTime} now=${(Date.now()/1000).toFixed(1)}`}catch(e){p.textContent=err+' '+e.message}},300)}}
-</script>
