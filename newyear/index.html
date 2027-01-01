@@ -62,6 +62,7 @@ body:has(#setup:not([hidden])) #bar,body:has(#find:not([hidden])) #bar{display:n
 #start h1{font:900 clamp(64px,15vw,300px)/.78 "Big Shoulders Display",sans-serif;margin:0}
 #start ol{padding-left:1.2em;margin:0 0 24px;font-size:clamp(17px,1.5vw,26px);display:grid;gap:.6em}
 #go{font-size:clamp(20px,2vw,32px);min-height:72px;padding:0 36px;background:var(--sun)}
+.ro{position:absolute;left:0;bottom:0;background:#000d;color:#ffd43b;font:700 clamp(16px,1.5vw,30px)/1.2 monospace;padding:4px 10px;display:none;pointer-events:none}body.ro .ro{display:block}
 #say{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);background:#000c;color:#fff;padding:.4em 1em;border-radius:8px;font-size:clamp(18px,1.8vw,38px);opacity:0;transition:opacity .35s;pointer-events:none;z-index:11}
 #dip{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
@@ -105,7 +106,7 @@ const pageNow=()=>sim?sim.base+P()-sim.t0:real()-D;
 /* ---------- tiles ---------- */
 const tiles=DEF.map((d,i)=>{const el=$('t'+i),t={i,el,...d,k:null,rate:1,cool:0,try:0,vol:-1,edge:null,since:null};
  if(save.swap[i])t.ids=[save.swap[i],...d.ids];
- el.innerHTML='<div class="p"></div><div class="cover" hidden><b></b><span></span></div><div class="tag"></div>';
+ el.innerHTML='<div class="p"></div><div class="cover" hidden><b></b><span></span></div><div class="tag"></div><div class="ro"></div>';
  t.cover=el.querySelector('.cover');t.tag=el.querySelector('.tag');return t});
 const cal=t=>save.cal[t.id]??={};
 const mid=t=>cal(t).mid??(t.id===save.swap[t.i]?0:t.mid??0);
@@ -209,7 +210,10 @@ function tick(){for(const t of tiles){if(!t.ready||t.dead||!t.y.playerInfo)conti
   const vd=t.y.playerInfo.videoData;if(vd&&t.state===1&&vd.isLive!==undefined&&t.live!==!!vd.isLive&&t.id===save.swap[t.i]){t.live=!!vd.isLive;label(t)}
   t.live?stepLive(t):stepReplay(t)}
  stepSpotify();sound();stepSong();if(sim&&pageNow()>T+LYR.dur+8)endSim();status()}
-function frame(){direct();panel();confetti();if(find)findStep();requestAnimationFrame(frame)}
+// key Y: show each video's exact position, for lining them up
+function readout(){const c=s=>new Date(s*1000).toLocaleTimeString('en-GB',{timeZone:'America/New_York'})+'.'+Math.floor(s%1*10);
+ for(const t of tiles){const w=t.live?wall(t):null,p=t.y?.playerInfo?pos(t):null;t.el.querySelector('.ro').textContent=t.live?'page '+c(pageNow())+'  frame '+(w?c(w-bias(t)):'?')+'  b'+bias(t).toFixed(2)+' D'+D.toFixed(1):'at '+(p??0).toFixed(2)+'  mark '+mid(t).toFixed(2)}}
+function frame(){direct();panel();if(document.body.classList.contains('ro'))readout();confetti();if(find)findStep();requestAnimationFrame(frame)}
 setInterval(()=>running&&tick(),150);
 
 /* ---------- rehearsal ---------- */
@@ -260,10 +264,10 @@ document.querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>setSnd(+b.datas
 const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 const showAuto=()=>$('bAuto').setAttribute('aria-pressed',auto);showAuto();$('bAuto').onclick=()=>{auto=save.auto=!auto;store();showAuto();say('Switch cameras at midnight: '+(auto?'on':'off'))};
 $('bSpot').onclick=()=>spotify(!spWant);$('bFull').onclick=full;$('bSetup').onclick=()=>$('setup').hidden?openSetup():$('setup').hidden=true;$('bReh').onclick=()=>sim?endSim():rehearse();
-const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot']};
+const KEYS={Digit1:['view','split'],Digit2:['view','quad'],Digit3:['view','solo'],Digit4:['view','clock'],Digit5:['auto'],KeyQ:['stream',0],KeyW:['stream',1],KeyE:['stream',2],KeyR:['stream',3],KeyT:['reh'],KeyZ:['snd',0],KeyX:['snd',1],KeyC:['snd',2],KeyV:['snd',3],KeyB:['spot'],KeyY:['read']};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat||e.metaKey||e.ctrlKey!==e.altKey)return; // plain keys, or control+option from the deck
  const k=KEYS[e.code];if(!k||!running||find)return;e.preventDefault();const[what,i]=k;
- if(what==='snd')return setSnd(i);if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
+ if(what==='snd')return setSnd(i);if(what==='read')return document.body.classList.toggle('ro');if(what==='spot')return spotify(!spWant);if(what==='auto')return $('bAuto').click();if(what==='reh')return $('bReh').click();
  $('setup').hidden=true;if(cue>=0)took=true;
  what==='view'?go(i,goal[1]):go(goal[0]==='split'?'split':'solo',i)});
 // a click inside a video sends the keyboard to YouTube, so take it back a moment later
